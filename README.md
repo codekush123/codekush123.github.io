@@ -1,8 +1,10 @@
 # codekush123.github.io
 
-Source for my personal site, <https://codekush123.github.io>. Plain HTML, CSS and JavaScript with no build step: GitHub Pages serves the `main` branch as it is.
+Source for my personal site, <https://codekush123.github.io>. Plain HTML and CSS with no JavaScript and no build step: GitHub Pages serves the `main` branch as it is.
 
-- `index.html`: all of the page content
-- `assets/site.css`, `assets/site.js`: styles and behaviour
-- `assets/fonts/`: Inter and JetBrains Mono, under the SIL Open Font License
+- `index.html`: the home page (about, projects, experience, education, skills)
+- `boreallm/index.html`: the full BorealLM write-up, served at `/boreallm/`
+- `404.html`: the page GitHub Pages shows for a missing address
+- `assets/site.css`: all styles (black background, one column, no animation)
+- `assets/fonts/`: Inter, under the SIL Open Font License
 - `og.png`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: link preview and icons
