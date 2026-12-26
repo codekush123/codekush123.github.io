@@ -1,6 +1,7 @@
 /* Kush Patel, personal site.
-   Black background, one column, one typeface. No animation and no JavaScript.
-   Contrast on #000: body text 16.8:1, muted text 8.3:1, links 10:1. */
+   Light theme, one typeface, one accent. The bordered title block is the only
+   ornament; everything else is type, space and thin lines. No JavaScript.
+   Contrast on #F7F9FB: text 15.5:1, secondary 5.9:1, accent 7.6:1. */
 
 @font-face {
   font-family: "Inter";
@@ -11,20 +12,19 @@
 }
 
 :root {
-  color-scheme: dark;
-  --bg: #000;
-  --text: #e6e6e6;
-  --strong: #fff;
-  --muted: #a3a3a3;
-  --rule: #262626;
-  --rule-strong: #3d3d3d;
-  --link: #8ab4f8;
-  --panel: #0d0d0d;
-  --series: #338ced;
+  color-scheme: light;
+  --bg: #f7f9fb;
+  --text: #14212e;
+  --muted: #55636f;
+  --line: #d5dce3;
+  --accent: #0b4f9e;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --column: 44rem;
-  --label: 9.5rem;
+  --page: 65rem;      /* 1040px */
+  --measure: 35rem;   /* about 70 characters of body text */
+  --gutter: 1.5rem;
+  --label: 13rem;     /* left column: dates and labels */
+  --gap: 2.5rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -47,225 +47,316 @@ body {
 
 main,
 .site-footer {
-  max-width: var(--column);
+  max-width: calc(var(--page) + 2 * var(--gutter));
   margin: 0 auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-main { padding-top: 5rem; }
+main { padding-top: 6rem; }
+
+img { display: block; max-width: 100%; }
 
 /* ---------- type ---------- */
 
 h1, h2, h3 {
-  color: var(--strong);
   font-weight: 600;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 2.25rem;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.4rem;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 0 0 1rem;
 }
 
 h2 {
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
-  margin: 3.5rem 0 1.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 2.5rem;
 }
 
 h3 {
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
-h3.sub { margin: 2.75rem 0 1.25rem; }
-
 p, ul, ol, dl, table, figure, blockquote, pre { margin: 0 0 1rem; }
+p, li, blockquote { max-width: var(--measure); }
 
-a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+strong { font-weight: 600; }
 
-strong { color: var(--strong); font-weight: 600; }
-em { font-style: italic; }
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--text); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h3 a, .back { text-decoration: none; }
 
 .sep { color: var(--muted); }
 
-/* ---------- home page ---------- */
+/* ---------- top section ---------- */
 
-.affil { color: var(--muted); margin-bottom: 1.75rem; }
-.contact { margin-top: 1.5rem; }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  grid-template-rows: auto 1fr;
+  column-gap: 5rem;
+}
+.intro > * { grid-column: 1; }
+.intro > .photo { grid-column: 2; grid-row: 1 / span 2; }
 
-.entry { margin-bottom: 2.5rem; }
-.entry:last-child { margin-bottom: 0; }
-.entry > :last-child, .cv-body > :last-child { margin-bottom: 0; }
+.affil {
+  max-width: none;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
 
-.meta, .stack, .links, .when { font-size: 0.9375rem; }
-.meta { color: var(--muted); margin: 0.2rem 0 0.65rem; }
-.stack { color: var(--muted); }
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
 
-.minor { list-style: none; padding: 0; }
-.minor li { margin-bottom: 1.25rem; }
-.minor li:last-child { margin-bottom: 0; }
-.minor p { margin: 0; }
-.year { color: var(--muted); font-size: 0.9375rem; }
+/* Text shown where a file is still missing from assets/ */
+.missing { color: var(--muted); font-size: 0.9375rem; }
+.photo.missing {
+  display: grid;
+  place-content: center;
+  margin: 0;
+  border: 1px solid var(--line);
+}
 
-/* CV rows: dates on the left, details on the right */
-.cv {
+.resume { margin: 2rem 0 1.25rem; }
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.button:hover { background: var(--text); color: var(--bg); }
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- title block ---------- */
+
+/* The 1px gaps show the line color behind the cells, so the inner rules stay
+   correct for any number of columns. */
+.title-block {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1.3fr 0.8fr;
+  gap: 1px;
+  margin: 4rem 0 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.title-block.even { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.title-block > div { background: var(--bg); padding: 0.75rem 1rem 1.1rem; }
+.title-block dt { color: var(--muted); font-size: 0.8125rem; }
+.title-block dd { margin: 0.2rem 0 0; font-weight: 500; line-height: 1.4; }
+
+/* ---------- sections and rows ---------- */
+
+section {
+  margin-top: 5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line);
+}
+.title-block + section { margin-top: 6rem; }
+
+/* A row is a date or label on the left and the details on the right */
+.row {
   display: grid;
   grid-template-columns: var(--label) minmax(0, 1fr);
-  column-gap: 1.75rem;
-  margin-bottom: 2.25rem;
+  column-gap: var(--gap);
 }
-.cv:last-child { margin-bottom: 0; }
+.row + .row { margin-top: 3rem; }
+.row > div > :last-child { margin-bottom: 0; }
+
 .when {
   color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5625rem;   /* same line box as an h3, so the two align */
   font-variant-numeric: tabular-nums;
-  padding-top: 0.1rem;
 }
+.label { font-size: 1.0625rem; letter-spacing: 0; line-height: 1.65; }
 
-.plain { padding-left: 1.15rem; }
-.plain li { margin-bottom: 0.3rem; }
+.meta, .stack, .links { font-size: 0.9375rem; }
+.meta { color: var(--muted); margin: 0.3rem 0 0.75rem; }
+.stack { color: var(--muted); }
+
+.logo { height: 1.75rem; width: auto; }
+h3 .logo { margin-bottom: 0.6rem; }
+
+/* The two main projects */
+.lead h3 { font-size: 1.5rem; letter-spacing: -0.015em; }
+.lead .when { line-height: 1.875rem; }
+.lead + .row { margin-top: 3.5rem; }
+
+/* The other projects */
+.minor { max-width: 32rem; list-style: none; padding: 0; font-size: 1rem; line-height: 1.6; }
+.minor li + li { margin-top: 1.1rem; }
+.minor p { margin: 0; }
+.year { color: var(--muted); }
+
+.plain { list-style: none; padding: 0; }
+.plain li + li { margin-top: 0.3rem; }
 
 .skills {
   display: grid;
-  grid-template-columns: var(--label) minmax(0, 1fr);
-  gap: 0.6rem 1.75rem;
+  grid-template-columns: var(--label) minmax(0, var(--measure));
+  gap: 0.85rem var(--gap);
+  margin: 0;
 }
 .skills dt { color: var(--muted); }
 .skills dd { margin: 0; }
 
 .site-footer {
-  padding-top: 4.5rem;
+  padding-top: 5rem;
   padding-bottom: 3rem;
   color: var(--muted);
   font-size: 0.875rem;
 }
 .site-footer p {
+  max-width: none;
   margin: 0;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--line);
 }
 
-/* ---------- write-up pages ---------- */
+/* ---------- write-up page ---------- */
 
 .back { display: inline-block; font-size: 0.9375rem; margin-bottom: 2.5rem; }
 
 h1.title {
-  font-size: 1.875rem;
-  letter-spacing: -0.015em;
-  margin-bottom: 0.75rem;
+  max-width: 48rem;
+  font-size: 3rem;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
 }
+.byline { color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.25rem; }
+.prose header { margin-bottom: 2.25rem; }
 
-.byline { color: var(--muted); font-size: 0.9375rem; }
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.75rem;
-  margin: 2rem 0 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
+/* Section headings sit in the left column, the text in the right one */
+.prose section {
+  position: relative;
+  margin-top: 4rem;
+  padding-left: calc(var(--label) + var(--gap));
 }
-.facts dt { color: var(--muted); font-size: 0.875rem; }
-.facts dd { margin: 0; color: var(--strong); }
+.prose h2 {
+  position: absolute;
+  left: 0;
+  width: var(--label);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.prose section > :last-child { margin-bottom: 0; }
 
-.prose ul, .prose ol { padding-left: 1.25rem; }
+.prose ul { max-width: var(--measure); padding-left: 1.25rem; }
 .prose li { margin-bottom: 0.45rem; }
 
 blockquote {
   margin: 1.25rem 0;
-  padding: 0.1rem 0 0.1rem 1.25rem;
-  border-left: 2px solid var(--rule-strong);
-  color: var(--strong);
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
 }
 
 table {
   width: 100%;
-  max-width: 32rem;
+  max-width: var(--measure);
   border-collapse: collapse;
   font-size: 0.9375rem;
-  margin: 1.25rem 0 1.5rem;
+  margin: 1.75rem 0 2rem;
 }
 caption {
   caption-side: top;
   text-align: left;
-  color: var(--muted);
+  font-weight: 600;
   padding-bottom: 0.5rem;
 }
 th, td {
   text-align: left;
   vertical-align: top;
   padding: 0.55rem 1rem 0.55rem 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--line);
 }
 th:last-child, td:last-child { padding-right: 0; }
-thead th {
-  color: var(--muted);
-  font-weight: 500;
-  border-bottom-color: var(--rule-strong);
-}
-tbody th { font-weight: 400; color: var(--text); }
-.num {
+thead th { color: var(--muted); font-weight: 500; }
+tbody th { font-weight: 400; }
+/* Two classes deep so it wins over the th/td alignment above */
+table .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 pre {
+  max-width: var(--measure);
   font-family: var(--mono);
   font-size: 0.875rem;
-  line-height: 1.6;
+  line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: var(--text);
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
+  border: 1px solid var(--line);
   padding: 1rem 1.15rem;
-  margin: 1rem 0 1.25rem;
+  margin: 1.25rem 0;
 }
-pre b { color: var(--strong); font-weight: 600; }
+pre b { color: var(--accent); font-weight: 600; }
 
 /* ---------- static chart ---------- */
 
-.chart { margin: 2rem 0 0.5rem; }
-.chart figcaption { margin-bottom: 1.25rem; }
-.chart-title {
-  display: block;
-  color: var(--strong);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
+.chart { margin: 2.25rem 0 2.5rem; }
+.chart figcaption { margin-bottom: 1.5rem; }
+.chart-title { display: block; font-size: 0.9375rem; font-weight: 600; }
 .chart-sub {
   display: block;
+  max-width: var(--measure);
   color: var(--muted);
   font-size: 0.875rem;
 }
 
 .plot {
   position: relative;
-  margin: 0 0.75rem 0 2.25rem;
+  margin: 0 0.75rem 0 2rem;
 }
 /* The SVG stretches to a fixed height (preserveAspectRatio="none"); strokes don't
    scale, and the dot and labels are HTML placed by percentage, so nothing distorts. */
 .plot svg {
   display: block;
   width: 100%;
-  height: 15rem;
+  height: 18rem;
   overflow: visible;
 }
 .plot line,
 .plot polyline { vector-effect: non-scaling-stroke; }
-.plot .grid { stroke: var(--rule); stroke-width: 1; }
-.plot .axis { stroke: #474747; stroke-width: 1; }
+.plot .grid { stroke: var(--line); stroke-width: 1; }
+.plot .axis { stroke: var(--muted); stroke-width: 1; }
 .plot .series {
   fill: none;
-  stroke: var(--series);
+  stroke: var(--accent);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -284,57 +375,89 @@ pre b { color: var(--strong); font-weight: 600; }
 
 .end-dot {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--bg);
   border-radius: 50%;
-  background: var(--series);
-  box-shadow: 0 0 0 2px var(--bg);
+  background: var(--accent);
   transform: translate(-50%, -50%);
 }
 .end-label {
   position: absolute;
-  color: var(--strong);
   font-size: 0.8125rem;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   transform: translate(-100%, calc(-100% - 0.65rem));
 }
 .x-title {
-  margin: 2.1rem 0 0 2.25rem;
+  max-width: none;
+  margin: 2.1rem 0.75rem 0 2rem;
   color: var(--muted);
   font-size: 0.8125rem;
   text-align: center;
 }
 
-/* ---------- small screens ---------- */
+/* ---------- motion ---------- */
 
-@media (max-width: 40rem) {
-  main { padding-top: 3rem; }
-  h1 { font-size: 1.875rem; }
-  h1.title { font-size: 1.625rem; }
-  .cv { grid-template-columns: minmax(0, 1fr); }
-  .when { margin-bottom: 0.25rem; }
-  .skills { grid-template-columns: minmax(0, 1fr); row-gap: 0.1rem; }
-  .skills dd { margin-bottom: 0.6rem; }
-  .facts { grid-template-columns: minmax(0, 1fr); }
-  .plot svg { height: 12rem; }
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: color 150ms ease, background-color 150ms ease; }
 }
 
-/* ---------- print: dark text on white paper ---------- */
+/* ---------- tablets ---------- */
+
+@media (max-width: 60rem) {
+  :root { --label: 10rem; --gap: 2rem; }
+  main { padding-top: 4rem; }
+  h1 { font-size: 3.5rem; }
+  h1.title { font-size: 2.5rem; }
+  .intro { grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 2.5rem; }
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 40rem) {
+  :root { --gutter: 1.25rem; }
+  main { padding-top: 2.5rem; }
+  h1 { font-size: 3rem; margin-bottom: 0.75rem; }
+  h1.title { font-size: 2rem; }
+  h2 { font-size: 1.75rem; margin-bottom: 1.75rem; }
+  .lead h3 { font-size: 1.375rem; }
+
+  .intro { display: block; }
+  .affil { font-size: 1.125rem; margin-bottom: 1.5rem; }
+  .photo { max-width: 15rem; }
+  .intro > .photo { margin-bottom: 1.75rem; }
+
+  .title-block,
+  .title-block.even { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 3rem; }
+  .title-block > div { padding: 0.65rem 0.75rem 0.9rem; }
+  .title-block dd { font-size: 1rem; }
+
+  section { margin-top: 3.5rem; padding-top: 1.75rem; }
+  .title-block + section { margin-top: 4rem; }
+
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row + .row { margin-top: 2.25rem; }
+  .when { margin-bottom: 0.25rem; }
+  .label { margin-bottom: 0.75rem; }
+
+  /* The company mark stays beside its text */
+  .row.award { grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; }
+
+  .skills { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .skills dd + dt { margin-top: 0.9rem; }
+
+  .prose section { margin-top: 3rem; padding-left: 0; }
+  .prose h2 { position: static; width: auto; margin-bottom: 1rem; }
+  .plot svg { height: 13rem; }
+}
+
+/* ---------- print ---------- */
 
 @media print {
-  :root {
-    color-scheme: light;
-    --bg: #fff;
-    --text: #111;
-    --strong: #000;
-    --muted: #444;
-    --rule: #ccc;
-    --rule-strong: #999;
-    --link: #000;
-    --panel: #f4f4f4;
-  }
+  :root { --bg: #fff; --text: #000; --muted: #444; --line: #999; }
   main { padding-top: 0; }
   h2 { break-after: avoid; }
-  .entry, .cv, figure, table, pre { break-inside: avoid; }
+  .row, figure, table, pre { break-inside: avoid; }
 }

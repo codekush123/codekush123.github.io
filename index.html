@@ -6,7 +6,7 @@
 <title>Kush Patel</title>
 <meta name="description" content="Kush Patel is an ICT student at Häme University of Applied Sciences in Finland working on machine learning and computer vision. Projects include BorealLM, a 10M-parameter language model trained from scratch on additive manufacturing papers.">
 <link rel="canonical" href="https://codekush123.github.io/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#F7F9FB">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://codekush123.github.io/">
 <meta property="og:site_name" content="Kush Patel">
@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261202">
+<link rel="stylesheet" href="assets/site.css?v=20261226">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,7 +29,6 @@
   "name": "Kush Patel",
   "url": "https://codekush123.github.io/",
   "affiliation": { "@type": "CollegeOrUniversity", "name": "Häme University of Applied Sciences" },
-  "worksFor": { "@type": "Organization", "name": "SelectAM" },
   "address": { "@type": "PostalAddress", "addressLocality": "Helsinki", "addressCountry": "FI" },
   "knowsAbout": ["Machine learning", "Computer vision", "Language models", "Engineering drawings"],
   "sameAs": [
@@ -43,68 +42,106 @@
 <body>
 <main>
 
-  <header>
-    <h1>Kush Patel</h1>
-    <p class="affil">ICT student at Häme University of Applied Sciences (HAMK)<br>Helsinki, Finland</p>
-    <p>I work on machine learning and computer vision, mostly on engineering data: technical drawings, scientific papers and camera images. I am currently an intern at SelectAM, where I work on computer vision for engineering drawings. My own research project is <a href="boreallm/">BorealLM</a>, a small language model that I built and trained from scratch on additive manufacturing papers.</p>
-    <p class="contact"><a href="mailto:pkush2036@gmail.com">pkush2036@gmail.com</a>&nbsp;<span class="sep" aria-hidden="true">/</span> <a href="https://github.com/codekush123" rel="me">GitHub</a>&nbsp;<span class="sep" aria-hidden="true">/</span> <a href="https://www.linkedin.com/in/kushpatel9650/" rel="me">LinkedIn</a>&nbsp;<span class="sep" aria-hidden="true">/</span> <a href="https://leetcode.com/codekush123/" rel="me">LeetCode</a></p>
+  <header class="intro">
+    <div>
+      <h1>Kush Patel</h1>
+      <p class="affil">ICT student at Häme University of Applied Sciences (HAMK)</p>
+    </div>
+    <p class="photo missing">Photo to be added</p>
+    <div>
+      <p>I work on machine learning and computer vision, mostly on engineering data: technical drawings, scientific papers and camera images. I am writing my bachelor's thesis with SelectAM on deep transfer learning for scanned engineering drawings. My own research project is <a href="boreallm/">BorealLM</a>, a small language model that I built and trained from scratch on additive manufacturing papers.</p>
+      <p class="resume missing">Resume (PDF) to be added</p>
+      <ul class="contact">
+        <li><a href="mailto:pkush2036@gmail.com">pkush2036@gmail.com</a></li>
+        <li><a href="https://github.com/codekush123" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kushpatel9650/" rel="me">LinkedIn</a></li>
+        <li><a href="https://leetcode.com/codekush123/" rel="me">LeetCode</a></li>
+      </ul>
+    </div>
   </header>
 
-  <section aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
-
-    <article class="entry">
-      <h3><a href="boreallm/">BorealLM: a small language model for additive manufacturing</a></h3>
-      <p class="meta">Personal research project · Sep – Nov 2026</p>
-      <p>A 10M-parameter language model trained from scratch on research papers about laser powder bed fusion (LPBF), a metal 3D-printing process. I wrote every stage myself: collecting and labeling 2,266 open-access papers from OpenAlex, choosing a balanced 39-paper pilot set and reviewing it by hand, extracting clean text, training a 4,096-token byte-level BPE tokenizer, and implementing a decoder-only Transformer in PyTorch. After three epochs on about 297,000 tokens, validation perplexity fell from 4,069 to 216. The model has learned the field's vocabulary but does not yet write reliable text.</p>
-      <p class="stack">Stack: Python, PyTorch, Hugging Face Tokenizers, OpenAlex, GROBID</p>
-      <p class="links"><a href="boreallm/">Full write-up</a>&nbsp;<span class="sep" aria-hidden="true">/</span> <a href="https://github.com/codekush123/BorealLM">Code</a></p>
-    </article>
-
-    <article class="entry">
-      <h3><a href="https://github.com/codekush123/Privacy-Focused-Local-AI-Document-Workspace">Privacy-focused local AI document workspace</a></h3>
-      <p class="meta">Team project (4 people), project lead · Sep – Oct 2026</p>
-      <p>A desktop-style web app that answers questions about private documents with a local language model and turns the answers into Word, Excel and PowerPoint files, without any document leaving the computer. Answers cite the passage they came from, can be fact-checked against the sources, and work in English and Finnish. I led the team and built the architecture, the model pipeline and a bilingual benchmark: the default local model, Qwen3.5-4B, scores 98% on the standard questions and 89% on the hard ones while running on a laptop CPU.</p>
-      <p class="stack">Stack: Python, FastAPI, React, TypeScript, llama.cpp, Pydantic</p>
-      <p class="links"><a href="https://github.com/codekush123/Privacy-Focused-Local-AI-Document-Workspace">Code</a></p>
-    </article>
-
-    <h3 class="sub">Other projects</h3>
-    <ul class="minor">
-      <li>
-        <p><a href="https://github.com/codekush123/machine_vision_DobotMG400">Vision-guided pick and place</a> <span class="year">· 2026</span></p>
-        <p>A fixed camera finds objects by color and shape with OpenCV, a homography calibration maps their positions to robot coordinates, and a Dobot MG400 arm picks them up and places them. Runs from a Streamlit interface or the command line.</p>
-      </li>
-      <li>
-        <p><a href="https://github.com/codekush123/Cancer_Detection">Skin cancer detection</a> <span class="year">· 2026</span></p>
-        <p>Classifies dermoscopic images from the ISIC 2020 dataset as benign or malignant, comparing a CNN trained from scratch with transfer learning from an ImageNet-pretrained EfficientNetB0. Transfer learning generalized better on the heavily imbalanced data. TensorFlow and Keras.</p>
-      </li>
-      <li>
-        <p><a href="https://github.com/codekush123/Fake_News_Detector">Fake news detector</a> <span class="year">· 2025</span></p>
-        <p>A TF-IDF and logistic regression classifier that labels news articles as real or fake, with a Streamlit app for testing new text. scikit-learn.</p>
-      </li>
-    </ul>
-  </section>
+  <dl class="title-block">
+    <div><dt>Degree</dt><dd>Bachelor's, Information and Communication Technology</dd></div>
+    <div><dt>Location</dt><dd>Helsinki, Finland</dd></div>
+    <div><dt>Focus</dt><dd>Machine learning and computer vision</dd></div>
+    <div><dt>Available</dt><dd>Summer 2027</dd></div>
+  </dl>
 
   <section aria-labelledby="experience">
     <h2 id="experience">Experience</h2>
 
-    <div class="cv">
-      <p class="when">Nov 2025 – present</p>
-      <div class="cv-body">
-        <h3>SelectAM</h3>
-        <p class="meta">Project-based student (internship) · Finland</p>
+    <div class="row">
+      <p class="when">May – Nov 2026</p>
+      <div>
+        <h3>SelectAM Oy</h3>
+        <p class="meta">Machine Learning Intern · SelectAM Oy, Helsinki</p>
         <p>I build local computer-vision and OCR tools that read 2D engineering drawings and turn them into structured part data for CAD. I work directly with the CTO and CBO.</p>
         <p class="stack">Stack: Python, PyTorch, OpenCV, Segment Anything (SAM), Tesseract, PaddleOCR, PyMuPDF, FastAPI, PostgreSQL, Redis, Next.js, Docker</p>
       </div>
     </div>
 
-    <div class="cv">
+    <div class="row">
       <p class="when">Aug – Dec 2025</p>
-      <div class="cv-body">
+      <div>
         <h3>Demola Group</h3>
         <p class="meta">Edge Vision project</p>
-        <p>A computer-vision prototype that reads workstation posture from video and turns it into ergonomics recommendations. I worked on data preprocessing, supervised model experiments and the REST API, and presented the prototype to stakeholders from Microsoft, the City of Riihimäki and Business Vantaa.</p>
+        <p>A computer-vision prototype that reads workstation posture from video and turns it into ergonomics recommendations. I worked on data preprocessing, supervised model experiments and the REST API, and presented the prototype to the Microsoft Surface Camera team in Tampere, the City of Riihimäki and Business Vantaa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+
+    <article class="row lead">
+      <p class="when">Sep – Nov 2026</p>
+      <div>
+        <h3><a href="boreallm/">BorealLM: a small language model for additive manufacturing</a></h3>
+        <p class="meta">Personal research project</p>
+        <p>A 10M-parameter language model trained from scratch on research papers about laser powder bed fusion (LPBF), a metal 3D-printing process. I wrote every stage myself: collecting and labeling 2,266 open-access papers from OpenAlex, choosing a balanced 39-paper pilot set and reviewing it by hand, extracting clean text, training a 4,096-token byte-level BPE tokenizer, and implementing a decoder-only Transformer in PyTorch. After three epochs on about 297,000 tokens, validation perplexity fell from 4,069 to 216. The model has learned the field's vocabulary but does not yet write reliable text.</p>
+        <p class="stack">Stack: Python, PyTorch, Hugging Face Tokenizers, OpenAlex, GROBID</p>
+        <p class="links"><a href="boreallm/">Full write-up</a>&nbsp;<span class="sep" aria-hidden="true">/</span> <a href="https://github.com/codekush123/BorealLM">Code</a></p>
+      </div>
+    </article>
+
+    <article class="row lead">
+      <p class="when">Sep – Oct 2026</p>
+      <div>
+        <h3><a href="https://github.com/codekush123/Privacy-Focused-Local-AI-Document-Workspace">Privacy-focused local AI document workspace</a></h3>
+        <p class="meta">Team project (4 people), project lead</p>
+        <p>A desktop-style web app that answers questions about private documents with a local language model and turns the answers into Word, Excel and PowerPoint files, without any document leaving the computer. Answers cite the passage they came from, can be fact-checked against the sources, and work in English and Finnish. I led the team and built the architecture, the model pipeline and a bilingual benchmark: the default local model, Qwen3.5-4B, scores 98% on the standard questions and 89% on the hard ones while running on a laptop CPU.</p>
+        <p class="stack">Stack: Python, FastAPI, React, TypeScript, llama.cpp, Pydantic</p>
+        <p class="links"><a href="https://github.com/codekush123/Privacy-Focused-Local-AI-Document-Workspace">Code</a></p>
+      </div>
+    </article>
+
+    <div class="row">
+      <h3 class="label">Other projects</h3>
+      <ul class="minor">
+        <li>
+          <p><a href="https://github.com/codekush123/machine_vision_DobotMG400">Vision-guided pick and place</a> <span class="year">· 2026</span></p>
+          <p>A fixed camera finds objects by color and shape with OpenCV, a homography calibration maps their positions to robot coordinates, and a Dobot MG400 arm picks them up and places them. Runs from a Streamlit interface or the command line.</p>
+        </li>
+        <li>
+          <p><a href="https://github.com/codekush123/Cancer_Detection">Skin cancer detection</a> <span class="year">· 2026</span></p>
+          <p>Classifies dermoscopic images from the ISIC 2020 dataset as benign or malignant, comparing a CNN trained from scratch with transfer learning from an ImageNet-pretrained EfficientNetB0. Transfer learning generalized better on the heavily imbalanced data. TensorFlow and Keras.</p>
+        </li>
+        <li>
+          <p><a href="https://github.com/codekush123/Fake_News_Detector">Fake news detector</a> <span class="year">· 2025</span></p>
+          <p>A TF-IDF and logistic regression classifier that labels news articles as real or fake, with a Streamlit app for testing new text. scikit-learn.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="achievements">
+    <h2 id="achievements">Achievements</h2>
+
+    <div class="row award">
+      <p class="label">ABB</p>
+      <div>
+        <h3>Finalist, ABB Challenge 2026</h3>
+        <p class="meta">One of 20 selected candidates. ABB Oy, Helsinki, 10 December 2026.</p>
       </div>
     </div>
   </section>
@@ -112,22 +149,24 @@
   <section aria-labelledby="education">
     <h2 id="education">Education</h2>
 
-    <div class="cv">
-      <p class="when">2024 – 2027</p>
-      <div class="cv-body">
+    <div class="row">
+      <p class="when">2024 – 2028</p>
+      <div>
         <h3>Häme University of Applied Sciences (HAMK)</h3>
         <p class="meta">Bachelor's degree, Information and Communication Technology</p>
         <p>Bachelor's thesis, starting December 2026: <em>Deep learning and transfer learning for dimension recognition in scanned engineering drawings</em>, commissioned by SelectAM.</p>
       </div>
     </div>
 
-    <h3 class="sub">Certifications</h3>
-    <ul class="plain">
-      <li>IBM: Certified Data Scientist</li>
-      <li>AWS Educate: Machine Learning Foundations</li>
-      <li>Cisco Certified Network Associate: Networking</li>
-      <li>Data and Programming Foundations for Machine Learning</li>
-    </ul>
+    <div class="row">
+      <h3 class="label">Certifications</h3>
+      <ul class="plain">
+        <li>IBM: Certified Data Scientist</li>
+        <li>AWS Educate: Machine Learning Foundations</li>
+        <li>Cisco Certified Network Associate: Networking</li>
+        <li>Data and Programming Foundations for Machine Learning</li>
+      </ul>
+    </div>
   </section>
 
   <section aria-labelledby="skills">
@@ -141,6 +180,8 @@
       <dd>OpenCV, Segment Anything, OCR with Tesseract and PaddleOCR, PDF processing with PyMuPDF</dd>
       <dt>Back end</dt>
       <dd>FastAPI, REST APIs, PostgreSQL, Redis, Docker, llama.cpp</dd>
+      <dt>Robotics</dt>
+      <dd>ROS, robot programming, Dobot MG400, factory simulation</dd>
     </dl>
   </section>
 
