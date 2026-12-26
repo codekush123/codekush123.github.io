@@ -6,7 +6,7 @@
 <title>Kush Patel</title>
 <meta name="description" content="Kush Patel is an ICT student at Häme University of Applied Sciences in Finland working on machine learning and computer vision. Projects include BorealLM, a 10M-parameter language model trained from scratch on additive manufacturing papers.">
 <link rel="canonical" href="https://codekush123.github.io/">
-<meta name="theme-color" content="#F7F9FB">
+<meta name="theme-color" content="#0A2F5E">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://codekush123.github.io/">
 <meta property="og:site_name" content="Kush Patel">
@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261227">
+<link rel="stylesheet" href="assets/site.css?v=20261228">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,6 +42,7 @@
 <body>
 <main>
 
+  <div class="hero">
   <header class="intro">
     <div>
       <h1>Kush Patel</h1>
@@ -66,6 +67,7 @@
     <div><dt>Focus</dt><dd>Machine learning and computer vision</dd></div>
     <div><dt>Available</dt><dd>Summer 2027</dd></div>
   </dl>
+  </div>
 
   <section aria-labelledby="experience">
     <h2 id="experience">Experience</h2>
@@ -90,6 +92,24 @@
         <h3><a href="boreallm/">BorealLM: a small language model for additive manufacturing</a></h3>
         <p class="meta">Personal research project</p>
         <p>A 10M-parameter language model trained from scratch on research papers about laser powder bed fusion (LPBF), a metal 3D-printing process. I wrote every stage myself: collecting and labeling 2,266 open-access papers from OpenAlex, choosing a balanced 39-paper pilot set and reviewing it by hand, extracting clean text, training a 4,096-token byte-level BPE tokenizer, and implementing a decoder-only Transformer in PyTorch. After three epochs on about 297,000 tokens, validation perplexity fell from 4,069 to 216. The model has learned the field's vocabulary but does not yet write reliable text.</p>
+        <figure class="demo" style="--x1:0.12%;--y1:5.4%;--x2:33.33%;--y2:67.56%;--x3:66.67%;--y3:81.12%;--x4:100%;--y4:89.25%">
+          <figcaption>
+            <span class="chart-title">How unsure the model is about the next word</span>
+            <span class="chart-sub">Perplexity on papers it was not trained on. Lower is better.</span>
+          </figcaption>
+          <div class="choices" role="radiogroup" aria-label="Training checkpoint">
+            <label><input type="radio" name="train" class="c1"><span>First step</span></label>
+            <label><input type="radio" name="train" class="c2"><span>Epoch 1</span></label>
+            <label><input type="radio" name="train" class="c3"><span>Epoch 2</span></label>
+            <label><input type="radio" name="train" class="c4" checked><span>Epoch 3</span></label>
+          </div>
+          <p class="big"><span class="v v1">4,069</span><span class="v v2">462</span><span class="v v3">287</span><span class="v v4 first">216</span></p>
+          <div class="curve" aria-hidden="true">
+            <svg viewBox="0 0 600 250" preserveAspectRatio="none"><polyline class="rest" points="0.7,13.5 5.5,60.6 10.4,81.2 15.2,95.9 20.1,107.4 24.9,113.7 29.8,117.6 34.6,120.5 39.4,123.0 44.3,125.7 49.1,128.3 54.0,130.0 58.8,132.1 63.7,134.1 68.5,136.2 73.4,137.3 78.2,138.9 83.0,139.8 87.9,141.7 92.7,143.7 97.6,144.7 102.4,146.3 107.3,148.7 112.1,150.2 117.0,151.3 121.8,151.2 126.6,151.6 131.5,153.1 136.3,155.6 141.2,157.4 146.0,157.5 150.9,157.8 155.7,160.4 160.6,161.7 165.4,164.3 170.2,164.9 175.1,164.3 179.9,167.1 184.8,167.9 189.6,168.3 194.5,169.9 199.3,168.6 200.0,168.9 204.2,171.5 209.0,173.3 213.8,174.8 218.7,175.6 223.5,176.7 228.4,177.4 233.2,177.9 238.1,178.3 242.9,177.4 247.8,179.5 252.6,180.7 257.4,181.8 262.3,183.3 267.1,185.2 272.0,185.4 276.8,185.6 281.7,186.5 286.5,187.6 291.3,189.1 296.2,188.6 301.0,189.1 305.9,190.0 310.7,191.0 315.6,192.0 320.4,192.9 325.3,193.8 330.1,193.7 334.9,193.2 339.8,193.5 344.6,194.4 349.5,196.3 354.3,196.5 359.2,194.6 364.0,196.4 368.9,198.6 373.7,198.9 378.5,199.3 383.4,198.8 388.2,200.2 393.1,201.2 397.9,202.9 400.0,202.8 402.8,203.6 407.6,203.0 412.5,203.6 417.3,204.5 422.1,205.1 427.0,204.7 431.8,205.3 436.7,206.3 441.5,206.5 446.4,208.1 451.2,207.0 456.1,207.6 460.9,207.9 465.7,209.7 470.6,208.6 475.4,209.5 480.3,210.5 485.1,210.9 490.0,212.5 494.8,213.8 499.7,213.9 504.5,214.0 509.3,213.9 514.2,214.3 519.0,214.6 523.9,215.2 528.7,215.9 533.6,216.9 538.4,216.6 543.3,216.4 548.1,217.7 552.9,218.6 557.8,219.3 562.6,220.1 567.5,220.2 572.3,220.5 577.2,220.9 582.0,222.0 586.9,221.6 591.7,222.6 596.5,223.4 600.0,223.1"/><polyline class="done" points="0.7,13.5 5.5,60.6 10.4,81.2 15.2,95.9 20.1,107.4 24.9,113.7 29.8,117.6 34.6,120.5 39.4,123.0 44.3,125.7 49.1,128.3 54.0,130.0 58.8,132.1 63.7,134.1 68.5,136.2 73.4,137.3 78.2,138.9 83.0,139.8 87.9,141.7 92.7,143.7 97.6,144.7 102.4,146.3 107.3,148.7 112.1,150.2 117.0,151.3 121.8,151.2 126.6,151.6 131.5,153.1 136.3,155.6 141.2,157.4 146.0,157.5 150.9,157.8 155.7,160.4 160.6,161.7 165.4,164.3 170.2,164.9 175.1,164.3 179.9,167.1 184.8,167.9 189.6,168.3 194.5,169.9 199.3,168.6 200.0,168.9 204.2,171.5 209.0,173.3 213.8,174.8 218.7,175.6 223.5,176.7 228.4,177.4 233.2,177.9 238.1,178.3 242.9,177.4 247.8,179.5 252.6,180.7 257.4,181.8 262.3,183.3 267.1,185.2 272.0,185.4 276.8,185.6 281.7,186.5 286.5,187.6 291.3,189.1 296.2,188.6 301.0,189.1 305.9,190.0 310.7,191.0 315.6,192.0 320.4,192.9 325.3,193.8 330.1,193.7 334.9,193.2 339.8,193.5 344.6,194.4 349.5,196.3 354.3,196.5 359.2,194.6 364.0,196.4 368.9,198.6 373.7,198.9 378.5,199.3 383.4,198.8 388.2,200.2 393.1,201.2 397.9,202.9 400.0,202.8 402.8,203.6 407.6,203.0 412.5,203.6 417.3,204.5 422.1,205.1 427.0,204.7 431.8,205.3 436.7,206.3 441.5,206.5 446.4,208.1 451.2,207.0 456.1,207.6 460.9,207.9 465.7,209.7 470.6,208.6 475.4,209.5 480.3,210.5 485.1,210.9 490.0,212.5 494.8,213.8 499.7,213.9 504.5,214.0 509.3,213.9 514.2,214.3 519.0,214.6 523.9,215.2 528.7,215.9 533.6,216.9 538.4,216.6 543.3,216.4 548.1,217.7 552.9,218.6 557.8,219.3 562.6,220.1 567.5,220.2 572.3,220.5 577.2,220.9 582.0,222.0 586.9,221.6 591.7,222.6 596.5,223.4 600.0,223.1"/></svg>
+            <span class="dot"></span>
+          </div>
+          <p class="note">The line is the validation loss over 867 training steps.</p>
+        </figure>
         <p class="stack">Stack: Python, PyTorch, Hugging Face Tokenizers, OpenAlex, GROBID</p>
         <p class="links"><a href="boreallm/">Full write-up</a>&nbsp;<span class="sep" aria-hidden="true">/</span> <a href="https://github.com/codekush123/BorealLM">Code</a></p>
       </div>
@@ -101,6 +121,22 @@
         <h3><a href="workspace/">Privacy-focused local AI document workspace</a></h3>
         <p class="meta">Team project (4 people), project lead</p>
         <p>A desktop-style web app that answers questions about private documents with a local language model and turns the answers into Word, Excel and PowerPoint files, without any document leaving the computer. Answers cite the passage they came from, can be fact-checked against the sources, and work in English and Finnish. I led the team and built the architecture, the model pipeline and a bilingual benchmark: the default local model, Qwen3.5-4B, scores 98% on the standard questions and 89% on the hard ones while running on a laptop CPU.</p>
+        <figure class="demo" style="--a1:65%;--b1:98%;--a2:58%;--b2:100%;--a3:25%;--b3:96%;--a4:42%;--b4:97%">
+          <figcaption>
+            <span class="chart-title">The old default model against the new one</span>
+            <span class="chart-sub">Standard questions, both models running on the same laptop.</span>
+          </figcaption>
+          <div class="choices" role="radiogroup" aria-label="Part of the benchmark">
+            <label><input type="radio" name="bench" class="c1" checked><span>All questions</span></label>
+            <label><input type="radio" name="bench" class="c2"><span>In Finnish</span></label>
+            <label><input type="radio" name="bench" class="c3"><span>No answer exists</span></label>
+            <label><input type="radio" name="bench" class="c4"><span>Right citation</span></label>
+          </div>
+          <dl class="versus">
+            <div class="old"><dt>Qwen2.5-3B</dt><dd><i></i><span class="v v1 first">65%</span><span class="v v2">58%</span><span class="v v3">25%</span><span class="v v4">42%</span></dd></div>
+            <div class="new"><dt>Qwen3.5-4B</dt><dd><i></i><span class="v v1 first">98%</span><span class="v v2">100%</span><span class="v v3">96%</span><span class="v v4">97%</span></dd></div>
+          </dl>
+        </figure>
         <p class="stack">Stack: Python, FastAPI, React, TypeScript, llama.cpp, Pydantic</p>
         <p class="links"><a href="workspace/">Full write-up</a>&nbsp;<span class="sep" aria-hidden="true">/</span> <a href="https://github.com/codekush123/Privacy-Focused-Local-AI-Document-Workspace">Code</a></p>
       </div>
@@ -119,7 +155,16 @@
     <div class="row">
       <h3 class="label">Other projects</h3>
       <ul class="minor">
-        <li>
+        <li class="with-scene">
+          <a class="scene" href="dobot/" tabindex="-1" aria-hidden="true">
+            <svg viewBox="300 200 1060 680">
+              <defs><clipPath id="tile"><rect x="1158" y="267" width="126" height="126" rx="8"/></clipPath><clipPath id="hole"><rect x="1141" y="250" width="160" height="164"/></clipPath></defs>
+              <image href="dobot/bench.jpg" width="1920" height="1080"/>
+              <image href="dobot/empty.jpg" width="1920" height="1080" clip-path="url(#hole)"/>
+              <circle class="target" cx="416" cy="750" r="84"/>
+              <g class="moving"><image href="dobot/bench.jpg" width="1920" height="1080" clip-path="url(#tile)"/><circle class="grip" cx="1221" cy="330" r="84"/></g>
+            </svg>
+          </a>
           <p><a href="dobot/">Vision-guided pick and place</a> <span class="year">· 2026</span></p>
           <p>A fixed camera finds objects by color and shape with OpenCV, a homography calibration maps their positions to robot coordinates, and a Dobot MG400 arm picks them up and places them. Runs from a Streamlit interface or the command line.</p>
         </li>
