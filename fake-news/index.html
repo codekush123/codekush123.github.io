@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake news detector · Kush Patel</title>
+<meta name="description" content="A TF-IDF and logistic regression classifier that scores 98.6% on its test set, and what its word weights show about why.">
+<link rel="canonical" href="https://codekush123.github.io/fake-news/">
+<meta name="theme-color" content="#F7F9FB">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codekush123.github.io/fake-news/">
+<meta property="og:site_name" content="Kush Patel">
+<meta property="og:title" content="Fake news detector">
+<meta property="og:description" content="A classifier that scores 98.6%, and what its word weights show about why.">
+<meta property="og:image" content="https://codekush123.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kush Patel: machine learning and computer vision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261227">
+</head>
+<body>
+<main class="prose">
+
+  <a class="back" href="../">← Kush Patel</a>
+
+  <header>
+    <h1 class="title">Fake news detector</h1>
+    <p class="byline">Personal project · August 2025</p>
+    <p class="links"><a href="https://github.com/codekush123/Fake_News_Detector">Code on GitHub</a></p>
+  </header>
+
+  <p>This model reads a news article and says "real" or "fake", and on its test set it is right 98.6% of the time. When you look at which words it relies on, that number becomes a lot less impressive.</p>
+
+  <dl class="title-block even">
+    <div><dt>Articles</dt><dd>About 44,900</dd></div>
+    <div><dt>Features</dt><dd>TF-IDF, 173,335 words</dd></div>
+    <div><dt>Model</dt><dd>Logistic regression</dd></div>
+    <div><dt>Test accuracy</dt><dd>98.6%</dd></div>
+  </dl>
+
+  <section aria-labelledby="how">
+    <h2 id="how">1. How it works</h2>
+    <p>The data is two files of news articles, one labeled fake and one labeled true, mostly political news. I dropped the title, the subject and the date and kept only the text. A quarter of the articles was set aside for testing.</p>
+    <p>TF-IDF turns each article into a long list of numbers, one per word. A word counts for more if it appears often in this article and rarely in the others. Logistic regression then learns one weight per word. To classify an article it adds up the weights, and the sign of the total decides.</p>
+  </section>
+
+  <section aria-labelledby="words">
+    <h2 id="words">2. What the model learned</h2>
+    <p>With this kind of model you can read the weights directly. These are the eight strongest words on each side.</p>
+    <div class="pair">
+      <table class="bars">
+        <caption>Push toward "real"</caption>
+        <thead><tr><th scope="col">Word</th><th scope="col">Weight</th><th scope="col" class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">reuters</th><td><span class="bar" style="width:100%"></span></td><td class="num">+23.9</td></tr>
+          <tr><th scope="row">said</th><td><span class="bar" style="width:91%"></span></td><td class="num">+21.7</td></tr>
+          <tr><th scope="row">on</th><td><span class="bar" style="width:41%"></span></td><td class="num">+9.7</td></tr>
+          <tr><th scope="row">in</th><td><span class="bar" style="width:24%"></span></td><td class="num">+5.8</td></tr>
+          <tr><th scope="row">washington</th><td><span class="bar" style="width:24%"></span></td><td class="num">+5.7</td></tr>
+          <tr><th scope="row">wednesday</th><td><span class="bar" style="width:22%"></span></td><td class="num">+5.2</td></tr>
+          <tr><th scope="row">us</th><td><span class="bar" style="width:21%"></span></td><td class="num">+4.9</td></tr>
+          <tr><th scope="row">tuesday</th><td><span class="bar" style="width:20%"></span></td><td class="num">+4.8</td></tr>
+        </tbody>
+      </table>
+      <table class="bars">
+        <caption>Push toward "fake"</caption>
+        <thead><tr><th scope="col">Word</th><th scope="col">Weight</th><th scope="col" class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">via</th><td><span class="bar other" style="width:31%"></span></td><td class="num">−7.4</td></tr>
+          <tr><th scope="row">this</th><td><span class="bar other" style="width:27%"></span></td><td class="num">−6.4</td></tr>
+          <tr><th scope="row">that</th><td><span class="bar other" style="width:23%"></span></td><td class="num">−5.6</td></tr>
+          <tr><th scope="row">is</th><td><span class="bar other" style="width:21%"></span></td><td class="num">−5.1</td></tr>
+          <tr><th scope="row">just</th><td><span class="bar other" style="width:21%"></span></td><td class="num">−5.1</td></tr>
+          <tr><th scope="row">hillary</th><td><span class="bar other" style="width:19%"></span></td><td class="num">−4.5</td></tr>
+          <tr><th scope="row">gop</th><td><span class="bar other" style="width:19%"></span></td><td class="num">−4.5</td></tr>
+          <tr><th scope="row">image</th><td><span class="bar other" style="width:19%"></span></td><td class="num">−4.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The strongest sign of a real article is the word "reuters". Many of the true articles are Reuters reports that open with a line such as "MOSCOW (Reuters) -". Weekdays and "said" fit the same pattern, because news agencies write "he said on Tuesday". The fake side is a chattier style, with "this", "just" and "via".</p>
+    <p>So the model mostly learned to recognize how Reuters writes. It knows nothing about whether a claim is true.</p>
+  </section>
+
+  <section aria-labelledby="test">
+    <h2 id="test">3. A quick way to fool it</h2>
+    <p>The project's README has an invented example about a new government policy. The saved model gives it a 75% chance of being real. With "WASHINGTON (Reuters) -" typed in front, the same text gets 99%.</p>
+    <table>
+      <caption>Same text, with and without the opening</caption>
+      <thead><tr><th scope="col">Text</th><th scope="col" class="num">Chance of "real"</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The government announced a new policy yesterday, and officials confirmed the details...</th><td class="num">75%</td></tr>
+        <tr><th scope="row">WASHINGTON (Reuters) - The government announced a new policy yesterday, and officials confirmed the details...</th><td class="num">99%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">4. What I would do differently</h2>
+    <p>I would remove the agency name and the opening line before training, then test on articles from sources the model has never seen. The score would drop, but it would say something about news in general. I would also look at the weights first and the accuracy second.</p>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+    <p>Python, pandas and <a href="https://scikit-learn.org/">scikit-learn</a> for the model, and Streamlit for a page where you can paste an article. The notebook and the saved model are in the <a href="https://github.com/codekush123/Fake_News_Detector">repository</a>.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p><a href="../">← Back to the home page</a></p>
+</footer>
+</body>
+</html>

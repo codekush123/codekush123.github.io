@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision-guided pick and place with a Dobot MG400 · Kush Patel</title>
+<meta name="description" content="A camera finds colored tiles on a sheet and a Dobot MG400 arm picks them up. Try the pick on the real lab photo and see how detection, calibration and motion work.">
+<link rel="canonical" href="https://codekush123.github.io/dobot/">
+<meta name="theme-color" content="#F7F9FB">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codekush123.github.io/dobot/">
+<meta property="og:site_name" content="Kush Patel">
+<meta property="og:title" content="Vision-guided pick and place with a Dobot MG400">
+<meta property="og:description" content="A camera finds colored tiles and a Dobot MG400 arm picks them up. With an interactive walkthrough on the real lab photo.">
+<meta property="og:image" content="https://codekush123.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kush Patel: machine learning and computer vision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261227">
+</head>
+<body>
+<main class="prose">
+
+  <a class="back" href="../">← Kush Patel</a>
+
+  <header>
+    <h1 class="title">Vision-guided pick and place with a Dobot MG400</h1>
+    <p class="byline">Student project · February to March 2026</p>
+    <p class="links"><a href="https://github.com/codekush123/machine_vision_DobotMG400">Code on GitHub</a></p>
+  </header>
+
+  <p>A camera looks down at a sheet of paper with a few colored tiles on it. The program finds the tiles, works out where each one is in the robot's own coordinates, and sends a Dobot MG400 arm to pick it up and drop it at a fixed point. It uses classical image processing, so there is no trained model in it.</p>
+
+  <dl class="title-block even">
+    <div><dt>Robot</dt><dd>Dobot MG400, four axes</dd></div>
+    <div><dt>Camera</dt><dd>Fixed, 1920 × 1080</dd></div>
+    <div><dt>Vision</dt><dd>OpenCV</dd></div>
+    <div><dt>Run it from</dt><dd>Streamlit or the command line</dd></div>
+  </dl>
+
+  <figure class="bench">
+    <figcaption>
+      <span class="chart-title">Pick a tile</span>
+      <span class="chart-sub">Choose one of the seven tiles to see how the robot picks it up. The photo is from the lab, and the numbers are what the program computes from it.</span>
+    </figcaption>
+    <div class="bench-grid">
+      <div class="photo-stage">
+        <img src="bench.jpg" width="1440" height="810" alt="Camera view of a white sheet with three blue discs and four square tiles: two green, one red, one purple.">
+        <svg viewBox="0 0 1920 1080" aria-hidden="true">
+          <defs>
+            <clipPath id="cut1"><circle cx="690" cy="348" r="65"/></clipPath><clipPath id="gap1"><rect x="610" y="268" width="160" height="164"/></clipPath>
+            <clipPath id="cut2"><rect x="821" y="259" width="126" height="126" rx="8"/></clipPath><clipPath id="gap2"><rect x="804" y="242" width="160" height="164"/></clipPath>
+            <clipPath id="cut3"><rect x="1158" y="267" width="126" height="126" rx="8"/></clipPath><clipPath id="gap3"><rect x="1141" y="250" width="160" height="164"/></clipPath>
+            <clipPath id="cut4"><rect x="1083" y="480" width="126" height="126" rx="8"/></clipPath><clipPath id="gap4"><rect x="1066" y="463" width="160" height="164"/></clipPath>
+            <clipPath id="cut5"><circle cx="935" cy="606" r="65"/></clipPath><clipPath id="gap5"><rect x="855" y="526" width="160" height="164"/></clipPath>
+            <clipPath id="cut6"><circle cx="618" cy="745" r="65"/></clipPath><clipPath id="gap6"><rect x="538" y="665" width="160" height="164"/></clipPath>
+            <clipPath id="cut7"><rect x="1092" y="712" width="126" height="126" rx="8"/></clipPath><clipPath id="gap7"><rect x="1075" y="695" width="160" height="164"/></clipPath>
+          </defs>
+          <circle class="drop" cx="416" cy="750" r="80"/>
+          <text x="416" y="872" text-anchor="middle">drop point</text>
+          <g class="only t1" style="--dx:-274px;--dy:402px">
+            <image class="gap" href="empty.jpg" width="1920" height="1080" clip-path="url(#gap1)"/>
+            <line class="route" x1="690" y1="348" x2="416" y2="750"/>
+            <circle class="ring" cx="690" cy="348" r="80"/>
+            <g class="carried"><image href="bench.jpg" width="1920" height="1080" clip-path="url(#cut1)"/></g>
+            <g class="tool"><circle cx="690" cy="348" r="30"/><path d="M642 348h96M690 300v96"/></g>
+          </g>
+          <g class="only t2" style="--dx:-468px;--dy:428px">
+            <image class="gap" href="empty.jpg" width="1920" height="1080" clip-path="url(#gap2)"/>
+            <line class="route" x1="884" y1="322" x2="416" y2="750"/>
+            <rect class="ring" x="804" y="242" width="160" height="160"/>
+            <g class="carried"><image href="bench.jpg" width="1920" height="1080" clip-path="url(#cut2)"/></g>
+            <g class="tool"><circle cx="884" cy="322" r="30"/><path d="M836 322h96M884 274v96"/></g>
+          </g>
+          <g class="only t3" style="--dx:-805px;--dy:420px">
+            <image class="gap" href="empty.jpg" width="1920" height="1080" clip-path="url(#gap3)"/>
+            <line class="route" x1="1221" y1="330" x2="416" y2="750"/>
+            <rect class="ring" x="1141" y="250" width="160" height="160"/>
+            <g class="carried"><image href="bench.jpg" width="1920" height="1080" clip-path="url(#cut3)"/></g>
+            <g class="tool"><circle cx="1221" cy="330" r="30"/><path d="M1173 330h96M1221 282v96"/></g>
+          </g>
+          <g class="only t4" style="--dx:-730px;--dy:207px">
+            <image class="gap" href="empty.jpg" width="1920" height="1080" clip-path="url(#gap4)"/>
+            <line class="route" x1="1146" y1="543" x2="416" y2="750"/>
+            <rect class="ring" x="1066" y="463" width="160" height="160"/>
+            <g class="carried"><image href="bench.jpg" width="1920" height="1080" clip-path="url(#cut4)"/></g>
+            <g class="tool"><circle cx="1146" cy="543" r="30"/><path d="M1098 543h96M1146 495v96"/></g>
+          </g>
+          <g class="only t5" style="--dx:-519px;--dy:144px">
+            <image class="gap" href="empty.jpg" width="1920" height="1080" clip-path="url(#gap5)"/>
+            <line class="route" x1="935" y1="606" x2="416" y2="750"/>
+            <circle class="ring" cx="935" cy="606" r="80"/>
+            <g class="carried"><image href="bench.jpg" width="1920" height="1080" clip-path="url(#cut5)"/></g>
+            <g class="tool"><circle cx="935" cy="606" r="30"/><path d="M887 606h96M935 558v96"/></g>
+          </g>
+          <g class="only t6" style="--dx:-202px;--dy:5px">
+            <image class="gap" href="empty.jpg" width="1920" height="1080" clip-path="url(#gap6)"/>
+            <line class="route" x1="618" y1="745" x2="416" y2="750"/>
+            <circle class="ring" cx="618" cy="745" r="80"/>
+            <g class="carried"><image href="bench.jpg" width="1920" height="1080" clip-path="url(#cut6)"/></g>
+            <g class="tool"><circle cx="618" cy="745" r="30"/><path d="M570 745h96M618 697v96"/></g>
+          </g>
+          <g class="only t7" style="--dx:-739px;--dy:-25px">
+            <image class="gap" href="empty.jpg" width="1920" height="1080" clip-path="url(#gap7)"/>
+            <line class="route" x1="1155" y1="775" x2="416" y2="750"/>
+            <rect class="ring" x="1075" y="695" width="160" height="160"/>
+            <g class="carried"><image href="bench.jpg" width="1920" height="1080" clip-path="url(#cut7)"/></g>
+            <g class="tool"><circle cx="1155" cy="775" r="30"/><path d="M1107 775h96M1155 727v96"/></g>
+          </g>
+        </svg>
+        <label class="spot" style="left:35.94%;top:32.22%"><input type="radio" name="tile" class="t1" aria-label="Tile 1, blue disc"><span aria-hidden="true">1</span></label>
+        <label class="spot" style="left:46.04%;top:29.81%"><input type="radio" name="tile" class="t2" aria-label="Tile 2, green square"><span aria-hidden="true">2</span></label>
+        <label class="spot" style="left:63.59%;top:30.56%"><input type="radio" name="tile" class="t3" checked aria-label="Tile 3, red square"><span aria-hidden="true">3</span></label>
+        <label class="spot" style="left:59.69%;top:50.28%"><input type="radio" name="tile" class="t4" aria-label="Tile 4, purple square"><span aria-hidden="true">4</span></label>
+        <label class="spot" style="left:48.70%;top:56.11%"><input type="radio" name="tile" class="t5" aria-label="Tile 5, blue disc"><span aria-hidden="true">5</span></label>
+        <label class="spot" style="left:32.19%;top:68.98%"><input type="radio" name="tile" class="t6" aria-label="Tile 6, blue disc"><span aria-hidden="true">6</span></label>
+        <label class="spot" style="left:60.16%;top:71.76%"><input type="radio" name="tile" class="t7" aria-label="Tile 7, green square"><span aria-hidden="true">7</span></label>
+      </div>
+      <div class="readout">
+        <div class="only t1">
+          <p class="tile-name">Tile 1, blue disc</p>
+          <dl>
+            <div><dt>Center in the photo</dt><dd>690, 348 px</dd></div>
+            <div><dt>Roundness score</dt><dd>0.880</dd></div>
+            <div><dt>Program calls it a</dt><dd>circle</dd></div>
+            <div><dt>Robot position</dt><dd>X 316.5, Y −69.0 mm</dd></div>
+          </dl>
+        </div>
+        <div class="only t2">
+          <p class="tile-name">Tile 2, green square</p>
+          <dl>
+            <div><dt>Center in the photo</dt><dd>884, 322 px</dd></div>
+            <div><dt>Roundness score</dt><dd>0.715</dd></div>
+            <div><dt>Program calls it a</dt><dd>square</dd></div>
+            <div><dt>Robot position</dt><dd>X 311.6, Y −30.9 mm</dd></div>
+          </dl>
+        </div>
+        <div class="only t3">
+          <p class="tile-name">Tile 3, red square</p>
+          <dl>
+            <div><dt>Center in the photo</dt><dd>1221, 330 px</dd></div>
+            <div><dt>Roundness score</dt><dd>0.810</dd></div>
+            <div><dt>Program calls it a</dt><dd>circle (wrong)</dd></div>
+            <div><dt>Robot position</dt><dd>X 313.7, Y 32.5 mm</dd></div>
+          </dl>
+        </div>
+        <div class="only t4">
+          <p class="tile-name">Tile 4, purple square</p>
+          <dl>
+            <div><dt>Center in the photo</dt><dd>1146, 543 px</dd></div>
+            <div><dt>Roundness score</dt><dd>0.788</dd></div>
+            <div><dt>Program calls it a</dt><dd>square</dd></div>
+            <div><dt>Robot position</dt><dd>X 355.1, Y 19.5 mm</dd></div>
+          </dl>
+        </div>
+        <div class="only t5">
+          <p class="tile-name">Tile 5, blue disc</p>
+          <dl>
+            <div><dt>Center in the photo</dt><dd>935, 606 px</dd></div>
+            <div><dt>Roundness score</dt><dd>0.827</dd></div>
+            <div><dt>Program calls it a</dt><dd>circle</dd></div>
+            <div><dt>Robot position</dt><dd>X 368.1, Y −20.3 mm</dd></div>
+          </dl>
+        </div>
+        <div class="only t6">
+          <p class="tile-name">Tile 6, blue disc</p>
+          <dl>
+            <div><dt>Center in the photo</dt><dd>618, 745 px</dd></div>
+            <div><dt>Roundness score</dt><dd>0.868</dd></div>
+            <div><dt>Program calls it a</dt><dd>circle</dd></div>
+            <div><dt>Robot position</dt><dd>X 397.8, Y −83.0 mm</dd></div>
+          </dl>
+        </div>
+        <div class="only t7">
+          <p class="tile-name">Tile 7, green square</p>
+          <dl>
+            <div><dt>Center in the photo</dt><dd>1155, 775 px</dd></div>
+            <div><dt>Roundness score</dt><dd>0.799</dd></div>
+            <div><dt>Program calls it a</dt><dd>square</dd></div>
+            <div><dt>Robot position</dt><dd>X 400.6, Y 22.0 mm</dd></div>
+          </dl>
+        </div>
+        <label class="button run"><input type="checkbox" class="go"><span class="off">Run the pick</span><span class="on">Reset</span></label>
+      </div>
+      <div class="side">
+        <svg viewBox="0 0 640 190" role="img" aria-label="Side view of the tool path. It drops from minus 75 to minus 165 millimeters over the tile, rises to minus 75, crosses to the drop point and lowers to minus 125.">
+          <path class="level" d="M70 40H620M70 105H620M70 157H620"/>
+          <text x="58" y="45" text-anchor="end">−75</text><text x="58" y="110" text-anchor="end">−125</text><text x="58" y="162" text-anchor="end">−165</text>
+          <text x="190" y="186" text-anchor="middle">over the tile</text><text x="510" y="186" text-anchor="middle">over the drop point</text>
+          <path class="route" d="M190 157V40H510V105"/>
+          <g class="only t1"><rect class="block" x="-9" y="6" width="18" height="12"/><path class="arm" d="M0 -22V0M-7 0H7"/></g>
+          <g class="only t2"><rect class="block" x="-9" y="6" width="18" height="12"/><path class="arm" d="M0 -22V0M-7 0H7"/></g>
+          <g class="only t3"><rect class="block" x="-9" y="6" width="18" height="12"/><path class="arm" d="M0 -22V0M-7 0H7"/></g>
+          <g class="only t4"><rect class="block" x="-9" y="6" width="18" height="12"/><path class="arm" d="M0 -22V0M-7 0H7"/></g>
+          <g class="only t5"><rect class="block" x="-9" y="6" width="18" height="12"/><path class="arm" d="M0 -22V0M-7 0H7"/></g>
+          <g class="only t6"><rect class="block" x="-9" y="6" width="18" height="12"/><path class="arm" d="M0 -22V0M-7 0H7"/></g>
+          <g class="only t7"><rect class="block" x="-9" y="6" width="18" height="12"/><path class="arm" d="M0 -22V0M-7 0H7"/></g>
+        </svg>
+        <p>Side view, tool height in mm</p>
+      </div>
+      <div class="program">
+        <ol class="only t1">
+          <li style="--at:0s;--for:0.6s"><code>MovJ 316.5, −69.0, −75</code> <span>go above the tile</span></li>
+          <li style="--at:0.6s;--for:1.4s"><code>MovL 316.5, −69.0, −165</code> <span>straight down</span></li>
+          <li style="--at:2s;--for:1.2s"><code>DO 1 on</code> <span>grip</span></li>
+          <li style="--at:3.2s;--for:1.2s"><code>MovL 316.5, −69.0, −75</code> <span>straight up</span></li>
+          <li style="--at:4.4s;--for:2.2s"><code>MovJ 400, −125, −75</code> <span>across to the drop point</span></li>
+          <li style="--at:6.6s;--for:1.2s"><code>MovL 400, −125, −125</code> <span>down to release height</span></li>
+          <li style="--at:7.8s;--for:0.7s"><code>DO 1 off</code> <span>let go</span></li>
+          <li style="--at:8.5s;--for:1s"><code>DO 2 on, off</code> <span>one second pulse</span></li>
+        </ol>
+        <ol class="only t2">
+          <li style="--at:0s;--for:0.6s"><code>MovJ 311.6, −30.9, −75</code> <span>go above the tile</span></li>
+          <li style="--at:0.6s;--for:1.4s"><code>MovL 311.6, −30.9, −165</code> <span>straight down</span></li>
+          <li style="--at:2s;--for:1.2s"><code>DO 1 on</code> <span>grip</span></li>
+          <li style="--at:3.2s;--for:1.2s"><code>MovL 311.6, −30.9, −75</code> <span>straight up</span></li>
+          <li style="--at:4.4s;--for:2.2s"><code>MovJ 400, −125, −75</code> <span>across to the drop point</span></li>
+          <li style="--at:6.6s;--for:1.2s"><code>MovL 400, −125, −125</code> <span>down to release height</span></li>
+          <li style="--at:7.8s;--for:0.7s"><code>DO 1 off</code> <span>let go</span></li>
+          <li style="--at:8.5s;--for:1s"><code>DO 2 on, off</code> <span>one second pulse</span></li>
+        </ol>
+        <ol class="only t3">
+          <li style="--at:0s;--for:0.6s"><code>MovJ 313.7, 32.5, −75</code> <span>go above the tile</span></li>
+          <li style="--at:0.6s;--for:1.4s"><code>MovL 313.7, 32.5, −165</code> <span>straight down</span></li>
+          <li style="--at:2s;--for:1.2s"><code>DO 1 on</code> <span>grip</span></li>
+          <li style="--at:3.2s;--for:1.2s"><code>MovL 313.7, 32.5, −75</code> <span>straight up</span></li>
+          <li style="--at:4.4s;--for:2.2s"><code>MovJ 400, −125, −75</code> <span>across to the drop point</span></li>
+          <li style="--at:6.6s;--for:1.2s"><code>MovL 400, −125, −125</code> <span>down to release height</span></li>
+          <li style="--at:7.8s;--for:0.7s"><code>DO 1 off</code> <span>let go</span></li>
+          <li style="--at:8.5s;--for:1s"><code>DO 2 on, off</code> <span>one second pulse</span></li>
+        </ol>
+        <ol class="only t4">
+          <li style="--at:0s;--for:0.6s"><code>MovJ 355.1, 19.5, −75</code> <span>go above the tile</span></li>
+          <li style="--at:0.6s;--for:1.4s"><code>MovL 355.1, 19.5, −165</code> <span>straight down</span></li>
+          <li style="--at:2s;--for:1.2s"><code>DO 1 on</code> <span>grip</span></li>
+          <li style="--at:3.2s;--for:1.2s"><code>MovL 355.1, 19.5, −75</code> <span>straight up</span></li>
+          <li style="--at:4.4s;--for:2.2s"><code>MovJ 400, −125, −75</code> <span>across to the drop point</span></li>
+          <li style="--at:6.6s;--for:1.2s"><code>MovL 400, −125, −125</code> <span>down to release height</span></li>
+          <li style="--at:7.8s;--for:0.7s"><code>DO 1 off</code> <span>let go</span></li>
+          <li style="--at:8.5s;--for:1s"><code>DO 2 on, off</code> <span>one second pulse</span></li>
+        </ol>
+        <ol class="only t5">
+          <li style="--at:0s;--for:0.6s"><code>MovJ 368.1, −20.3, −75</code> <span>go above the tile</span></li>
+          <li style="--at:0.6s;--for:1.4s"><code>MovL 368.1, −20.3, −165</code> <span>straight down</span></li>
+          <li style="--at:2s;--for:1.2s"><code>DO 1 on</code> <span>grip</span></li>
+          <li style="--at:3.2s;--for:1.2s"><code>MovL 368.1, −20.3, −75</code> <span>straight up</span></li>
+          <li style="--at:4.4s;--for:2.2s"><code>MovJ 400, −125, −75</code> <span>across to the drop point</span></li>
+          <li style="--at:6.6s;--for:1.2s"><code>MovL 400, −125, −125</code> <span>down to release height</span></li>
+          <li style="--at:7.8s;--for:0.7s"><code>DO 1 off</code> <span>let go</span></li>
+          <li style="--at:8.5s;--for:1s"><code>DO 2 on, off</code> <span>one second pulse</span></li>
+        </ol>
+        <ol class="only t6">
+          <li style="--at:0s;--for:0.6s"><code>MovJ 397.8, −83.0, −75</code> <span>go above the tile</span></li>
+          <li style="--at:0.6s;--for:1.4s"><code>MovL 397.8, −83.0, −165</code> <span>straight down</span></li>
+          <li style="--at:2s;--for:1.2s"><code>DO 1 on</code> <span>grip</span></li>
+          <li style="--at:3.2s;--for:1.2s"><code>MovL 397.8, −83.0, −75</code> <span>straight up</span></li>
+          <li style="--at:4.4s;--for:2.2s"><code>MovJ 400, −125, −75</code> <span>across to the drop point</span></li>
+          <li style="--at:6.6s;--for:1.2s"><code>MovL 400, −125, −125</code> <span>down to release height</span></li>
+          <li style="--at:7.8s;--for:0.7s"><code>DO 1 off</code> <span>let go</span></li>
+          <li style="--at:8.5s;--for:1s"><code>DO 2 on, off</code> <span>one second pulse</span></li>
+        </ol>
+        <ol class="only t7">
+          <li style="--at:0s;--for:0.6s"><code>MovJ 400.6, 22.0, −75</code> <span>go above the tile</span></li>
+          <li style="--at:0.6s;--for:1.4s"><code>MovL 400.6, 22.0, −165</code> <span>straight down</span></li>
+          <li style="--at:2s;--for:1.2s"><code>DO 1 on</code> <span>grip</span></li>
+          <li style="--at:3.2s;--for:1.2s"><code>MovL 400.6, 22.0, −75</code> <span>straight up</span></li>
+          <li style="--at:4.4s;--for:2.2s"><code>MovJ 400, −125, −75</code> <span>across to the drop point</span></li>
+          <li style="--at:6.6s;--for:1.2s"><code>MovL 400, −125, −125</code> <span>down to release height</span></li>
+          <li style="--at:7.8s;--for:0.7s"><code>DO 1 off</code> <span>let go</span></li>
+          <li style="--at:8.5s;--for:1s"><code>DO 2 on, off</code> <span>one second pulse</span></li>
+        </ol>
+      </div>
+    </div>
+  </figure>
+
+  <section aria-labelledby="finding">
+    <h2 id="finding">1. Finding the tiles</h2>
+    <p>The program turns the photo into a black and white mask, cleans it with a small morphological filter and looks for outlines. Outlines under 500 pixels are thrown away as noise. You can ask for one color or for any color, and the two work differently: "any" only looks at how dark a pixel is, while red, green and blue check hue, saturation and brightness.</p>
+    <figure class="filters">
+      <figcaption>
+        <span class="chart-title">What each filter lets through</span>
+        <span class="chart-sub">Switch the filter to see the mask the program works from.</span>
+      </figcaption>
+      <div class="choices" role="radiogroup" aria-label="Color filter">
+        <label><input type="radio" name="filter" class="f-any" checked><span>Any</span></label>
+        <label><input type="radio" name="filter" class="f-red"><span>Red</span></label>
+        <label><input type="radio" name="filter" class="f-green"><span>Green</span></label>
+        <label><input type="radio" name="filter" class="f-blue"><span>Blue</span></label>
+      </div>
+      <div class="masks">
+        <div class="f-any"><img src="mask-any.png" width="960" height="540" alt="Mask for the any filter"><p>Everything darker than gray level 125 stays. All seven tiles come through, and so does a speck on the table at the far left, which is too small to count.</p></div>
+        <div class="f-red"><img src="mask-red.png" width="960" height="540" alt="Mask for the red filter" loading="lazy"><p>One tile, as it should be. The top and bottom edges are missing because the glaze reflects light there.</p></div>
+        <div class="f-green"><img src="mask-green.png" width="960" height="540" alt="Mask for the green filter" loading="lazy"><p>Nothing. The filter wants a brightness of at least 100 out of 255, and the green squares in this photo are at about 38.</p></div>
+        <div class="f-blue"><img src="mask-blue.png" width="960" height="540" alt="Mask for the blue filter" loading="lazy"><p>Two of the three discs. The third is just under the brightness limit, so it breaks into specks smaller than 500 pixels and the program ignores them.</p></div>
+      </div>
+    </figure>
+
+    <p>The color filters expect brighter tiles than these. "Any" is the only setting that finds all seven, and purple has no filter at all.</p>
+  </section>
+
+  <section aria-labelledby="shape">
+    <h2 id="shape">2. Circle or square</h2>
+    <p>To tell the shapes apart, the program scores how round each outline is: 4π × area ÷ perimeter². A perfect circle scores 1 and a perfect square 0.785, and the limit in the code is 0.8. That is too tight for real tiles. The squares have rounded corners, which raises their score, and the discs have slightly rough edges, which lowers theirs.</p>
+    <p>In the result image saved on 2 March, all seven tiles are labeled "circle", including the four squares. Changing the clean-up filter from 5 × 5 to 3 × 3 pixels fixed three of them. The red one still comes out wrong.</p>
+    <table>
+      <caption>Roundness of each tile in this photo</caption>
+      <thead><tr><th scope="col">Tile</th><th scope="col" class="num">5 × 5</th><th scope="col" class="num">3 × 3</th><th scope="col">Final label</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. Blue disc</th><td class="num">0.886</td><td class="num">0.880</td><td>circle</td></tr>
+        <tr><th scope="row">2. Green square</th><td class="num">0.808</td><td class="num">0.715</td><td>square</td></tr>
+        <tr><th scope="row">3. Red square</th><td class="num">0.813</td><td class="num">0.810</td><td>circle (wrong)</td></tr>
+        <tr><th scope="row">4. Purple square</th><td class="num">0.801</td><td class="num">0.788</td><td>square</td></tr>
+        <tr><th scope="row">5. Blue disc</th><td class="num">0.848</td><td class="num">0.827</td><td>circle</td></tr>
+        <tr><th scope="row">6. Blue disc</th><td class="num">0.871</td><td class="num">0.868</td><td>circle</td></tr>
+        <tr><th scope="row">7. Green square</th><td class="num">0.810</td><td class="num">0.799</td><td>square</td></tr>
+      </tbody>
+    </table>
+    <p>The arm still picks the red tile, because it only needs the center point. A wrong label would matter if the robot sorted tiles by shape. For this photo a limit of 0.82 would separate the two groups, but with very little room on either side.</p>
+  </section>
+
+  <section aria-labelledby="calibration">
+    <h2 id="calibration">3. From pixels to millimeters</h2>
+    <p>The camera gives positions in pixels and the robot wants millimeters. To connect them, the calibration tool shows a photo of a printed grid. You click at least four points and type in the robot coordinates of each one. OpenCV's <code>findHomography</code> turns the pairs into a 3 × 3 matrix, and after that any pixel can be converted with one multiplication and a division.</p>
+    <figure class="calib">
+      <figcaption>
+        <span class="chart-title">The calibration sheet, measured with its own calibration</span>
+        <span class="chart-sub">Every printed square is 25 mm wide. The numbers are the widths in millimeters that the saved matrix gives along the marked line.</span>
+      </figcaption>
+      <div class="photo-stage">
+        <img src="grid.jpg" width="1280" height="720" loading="lazy" alt="Camera view of a printed grid with 25 millimeter squares.">
+        <svg viewBox="0 0 1920 1080" role="img" aria-label="Measured widths from left to right: 25.5, 25.2, 24.9, 24.3, 23.8, 22.9, 22.8, 22.4, 22.1, 21.8, 21.4 millimeters.">
+          <path class="measure" d="M297 390H1639M297 372v36M417 372v36M538 372v36M660 372v36M782 372v36M904 372v36M1024 372v36M1146 372v36M1268 372v36M1391 372v36M1515 372v36M1639 372v36"/>
+          <text x="357" y="350" text-anchor="middle">25.5</text>
+          <text x="477" y="350" text-anchor="middle">25.2</text>
+          <text x="599" y="350" text-anchor="middle">24.9</text>
+          <text x="721" y="350" text-anchor="middle">24.3</text>
+          <text x="843" y="350" text-anchor="middle">23.8</text>
+          <text x="964" y="350" text-anchor="middle">22.9</text>
+          <text x="1085" y="350" text-anchor="middle">22.8</text>
+          <text x="1207" y="350" text-anchor="middle">22.4</text>
+          <text x="1329" y="350" text-anchor="middle">22.1</text>
+          <text x="1453" y="350" text-anchor="middle">21.8</text>
+          <text x="1577" y="350" text-anchor="middle">21.4</text>
+        </svg>
+      </div>
+    </figure>
+
+    <p>The left side is close. Toward the right the squares shrink to 21.4 mm, and over the whole 275 mm line the total comes out about 18 mm short. So positions on the right half of the sheet are less accurate than on the left. More points, spread over the whole sheet, should even this out.</p>
+  </section>
+
+  <section aria-labelledby="arm">
+    <h2 id="arm">4. Moving the arm</h2>
+    <p>The arm is controlled over the network with Dobot's Python API. One connection switches the robot on and sets its outputs, a second sends the moves, and a third streams the position back. Speed and acceleration are both set to 50%.</p>
+    <p>Two kinds of move are used. <code>MovJ</code> lets the joints take whatever path suits them, which is fine at travel height. <code>MovL</code> goes in a straight line, so it is used for every move up or down near a tile. The three heights are fixed numbers: −75 mm for travel, −165 mm to pick and −125 mm to release.</p>
+    <p>From the Streamlit page you can pick a single tile or all of them. The command line version has a <code>plan</code> mode that runs the detection and prints the coordinates without moving the robot.</p>
+  </section>
+
+  <section aria-labelledby="limits">
+    <h2 id="limits">5. What it does not handle</h2>
+    <ul>
+      <li>The program doesn't check whether it is holding a tile. If a pick fails, it still goes through the motions.</li>
+      <li>It pauses for a second after most moves instead of waiting for the arm to report that it has arrived. The function for that is written, but the pick sequence doesn't use it.</li>
+      <li>The tool angle is always 0, so a tile lying at an angle is picked as if it were straight.</li>
+      <li>A change in the light can break the detection, because all the limits are fixed numbers.</li>
+      <li>There is no collision checking.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+    <p>Python, <a href="https://opencv.org/">OpenCV</a> and NumPy for the vision, <a href="https://streamlit.io/">Streamlit</a> for the interface, and Dobot's <a href="https://github.com/Dobot-Arm/TCP-IP-4Axis-Python">TCP/IP API</a> for the robot. The code, the calibration file and the photos on this page are in the <a href="https://github.com/codekush123/machine_vision_DobotMG400">repository</a>.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p><a href="../">← Back to the home page</a></p>
+</footer>
+</body>
+</html>

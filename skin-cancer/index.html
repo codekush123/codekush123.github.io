@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin cancer detection · Kush Patel</title>
+<meta name="description" content="Two neural networks trained on ISIC 2020 skin images, why 98% accuracy was misleading, and a preprocessing mistake in the test.">
+<link rel="canonical" href="https://codekush123.github.io/skin-cancer/">
+<meta name="theme-color" content="#F7F9FB">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codekush123.github.io/skin-cancer/">
+<meta property="og:site_name" content="Kush Patel">
+<meta property="og:title" content="Skin cancer detection">
+<meta property="og:description" content="Two networks trained on skin images, and why 98% accuracy was misleading.">
+<meta property="og:image" content="https://codekush123.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kush Patel: machine learning and computer vision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261227">
+</head>
+<body>
+<main class="prose">
+
+  <a class="back" href="../">← Kush Patel</a>
+
+  <header>
+    <h1 class="title">Skin cancer detection</h1>
+    <p class="byline">Personal project · February 2026</p>
+    <p class="links"><a href="https://github.com/codekush123/Cancer_Detection">Code on GitHub</a></p>
+  </header>
+
+  <p>Given a close-up photo of a skin lesion, can a neural network tell whether it is malignant? I trained two on the ISIC 2020 dataset: a small one from scratch, and one that started from EfficientNetB0, a network already trained on everyday photos. Neither is good enough to use, and most of this page is about why.</p>
+
+  <dl class="title-block even">
+    <div><dt>Dataset</dt><dd>ISIC 2020, 33,126 images</dd></div>
+    <div><dt>Malignant</dt><dd>117 of 6,626 test images</dd></div>
+    <div><dt>Training</dt><dd>One epoch per model</dd></div>
+    <div><dt>Result</dt><dd>Neither model is usable</dd></div>
+  </dl>
+
+  <section aria-labelledby="data">
+    <h2 id="data">1. The data</h2>
+    <p>The images are dermoscopic photos, each labeled benign or malignant. I trained on 26,500 of them and kept 6,626 aside for testing, with the same share of malignant cases in both groups. That share is very small: about 1.8%.</p>
+    <p>All images were scaled to 256 × 256 pixels. The training images were also rotated, zoomed and flipped at random, so that the network would not memorize them.</p>
+  </section>
+
+  <section aria-labelledby="models">
+    <h2 id="models">2. Two models</h2>
+    <p>The first is a plain convolutional network with three convolution layers and 14.8 million parameters, nearly all of them in one dense layer. It started from random weights.</p>
+    <p>The second reuses EfficientNetB0. I froze its weights and trained only a small classifier on top, about 164,000 parameters.</p>
+  </section>
+
+  <section aria-labelledby="accuracy">
+    <h2 id="accuracy">3. Why 98% accuracy means nothing here</h2>
+    <p>The first model is right 98.0% of the time. That sounds good until you work out that a program that always answers "benign" would be right 98.2% of the time. What counts is how many of the 117 malignant lesions a model finds.</p>
+    <figure class="dots">
+      <figcaption>
+        <span class="chart-title">Malignant lesions found, out of 117</span>
+        <span class="chart-sub">Each circle is one malignant image in the test set. Filled circles were found.</span>
+      </figcaption>
+      <svg viewBox="0 0 780 60" role="img" aria-label="Network trained from scratch: 1 of 117 found."><circle class="hit" cx="10" cy="10" r="7"/><circle cx="30" cy="10" r="7"/><circle cx="50" cy="10" r="7"/><circle cx="70" cy="10" r="7"/><circle cx="90" cy="10" r="7"/><circle cx="110" cy="10" r="7"/><circle cx="130" cy="10" r="7"/><circle cx="150" cy="10" r="7"/><circle cx="170" cy="10" r="7"/><circle cx="190" cy="10" r="7"/><circle cx="210" cy="10" r="7"/><circle cx="230" cy="10" r="7"/><circle cx="250" cy="10" r="7"/><circle cx="270" cy="10" r="7"/><circle cx="290" cy="10" r="7"/><circle cx="310" cy="10" r="7"/><circle cx="330" cy="10" r="7"/><circle cx="350" cy="10" r="7"/><circle cx="370" cy="10" r="7"/><circle cx="390" cy="10" r="7"/><circle cx="410" cy="10" r="7"/><circle cx="430" cy="10" r="7"/><circle cx="450" cy="10" r="7"/><circle cx="470" cy="10" r="7"/><circle cx="490" cy="10" r="7"/><circle cx="510" cy="10" r="7"/><circle cx="530" cy="10" r="7"/><circle cx="550" cy="10" r="7"/><circle cx="570" cy="10" r="7"/><circle cx="590" cy="10" r="7"/><circle cx="610" cy="10" r="7"/><circle cx="630" cy="10" r="7"/><circle cx="650" cy="10" r="7"/><circle cx="670" cy="10" r="7"/><circle cx="690" cy="10" r="7"/><circle cx="710" cy="10" r="7"/><circle cx="730" cy="10" r="7"/><circle cx="750" cy="10" r="7"/><circle cx="770" cy="10" r="7"/><circle cx="10" cy="30" r="7"/><circle cx="30" cy="30" r="7"/><circle cx="50" cy="30" r="7"/><circle cx="70" cy="30" r="7"/><circle cx="90" cy="30" r="7"/><circle cx="110" cy="30" r="7"/><circle cx="130" cy="30" r="7"/><circle cx="150" cy="30" r="7"/><circle cx="170" cy="30" r="7"/><circle cx="190" cy="30" r="7"/><circle cx="210" cy="30" r="7"/><circle cx="230" cy="30" r="7"/><circle cx="250" cy="30" r="7"/><circle cx="270" cy="30" r="7"/><circle cx="290" cy="30" r="7"/><circle cx="310" cy="30" r="7"/><circle cx="330" cy="30" r="7"/><circle cx="350" cy="30" r="7"/><circle cx="370" cy="30" r="7"/><circle cx="390" cy="30" r="7"/><circle cx="410" cy="30" r="7"/><circle cx="430" cy="30" r="7"/><circle cx="450" cy="30" r="7"/><circle cx="470" cy="30" r="7"/><circle cx="490" cy="30" r="7"/><circle cx="510" cy="30" r="7"/><circle cx="530" cy="30" r="7"/><circle cx="550" cy="30" r="7"/><circle cx="570" cy="30" r="7"/><circle cx="590" cy="30" r="7"/><circle cx="610" cy="30" r="7"/><circle cx="630" cy="30" r="7"/><circle cx="650" cy="30" r="7"/><circle cx="670" cy="30" r="7"/><circle cx="690" cy="30" r="7"/><circle cx="710" cy="30" r="7"/><circle cx="730" cy="30" r="7"/><circle cx="750" cy="30" r="7"/><circle cx="770" cy="30" r="7"/><circle cx="10" cy="50" r="7"/><circle cx="30" cy="50" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="70" cy="50" r="7"/><circle cx="90" cy="50" r="7"/><circle cx="110" cy="50" r="7"/><circle cx="130" cy="50" r="7"/><circle cx="150" cy="50" r="7"/><circle cx="170" cy="50" r="7"/><circle cx="190" cy="50" r="7"/><circle cx="210" cy="50" r="7"/><circle cx="230" cy="50" r="7"/><circle cx="250" cy="50" r="7"/><circle cx="270" cy="50" r="7"/><circle cx="290" cy="50" r="7"/><circle cx="310" cy="50" r="7"/><circle cx="330" cy="50" r="7"/><circle cx="350" cy="50" r="7"/><circle cx="370" cy="50" r="7"/><circle cx="390" cy="50" r="7"/><circle cx="410" cy="50" r="7"/><circle cx="430" cy="50" r="7"/><circle cx="450" cy="50" r="7"/><circle cx="470" cy="50" r="7"/><circle cx="490" cy="50" r="7"/><circle cx="510" cy="50" r="7"/><circle cx="530" cy="50" r="7"/><circle cx="550" cy="50" r="7"/><circle cx="570" cy="50" r="7"/><circle cx="590" cy="50" r="7"/><circle cx="610" cy="50" r="7"/><circle cx="630" cy="50" r="7"/><circle cx="650" cy="50" r="7"/><circle cx="670" cy="50" r="7"/><circle cx="690" cy="50" r="7"/><circle cx="710" cy="50" r="7"/><circle cx="730" cy="50" r="7"/><circle cx="750" cy="50" r="7"/><circle cx="770" cy="50" r="7"/></svg>
+      <p>From scratch: 1 found, 19 false alarms</p>
+
+      <svg viewBox="0 0 780 60" role="img" aria-label="EfficientNetB0: 51 of 117 found."><circle class="hit" cx="10" cy="10" r="7"/><circle class="hit" cx="30" cy="10" r="7"/><circle class="hit" cx="50" cy="10" r="7"/><circle class="hit" cx="70" cy="10" r="7"/><circle class="hit" cx="90" cy="10" r="7"/><circle class="hit" cx="110" cy="10" r="7"/><circle class="hit" cx="130" cy="10" r="7"/><circle class="hit" cx="150" cy="10" r="7"/><circle class="hit" cx="170" cy="10" r="7"/><circle class="hit" cx="190" cy="10" r="7"/><circle class="hit" cx="210" cy="10" r="7"/><circle class="hit" cx="230" cy="10" r="7"/><circle class="hit" cx="250" cy="10" r="7"/><circle class="hit" cx="270" cy="10" r="7"/><circle class="hit" cx="290" cy="10" r="7"/><circle class="hit" cx="310" cy="10" r="7"/><circle class="hit" cx="330" cy="10" r="7"/><circle class="hit" cx="350" cy="10" r="7"/><circle class="hit" cx="370" cy="10" r="7"/><circle class="hit" cx="390" cy="10" r="7"/><circle class="hit" cx="410" cy="10" r="7"/><circle class="hit" cx="430" cy="10" r="7"/><circle class="hit" cx="450" cy="10" r="7"/><circle class="hit" cx="470" cy="10" r="7"/><circle class="hit" cx="490" cy="10" r="7"/><circle class="hit" cx="510" cy="10" r="7"/><circle class="hit" cx="530" cy="10" r="7"/><circle class="hit" cx="550" cy="10" r="7"/><circle class="hit" cx="570" cy="10" r="7"/><circle class="hit" cx="590" cy="10" r="7"/><circle class="hit" cx="610" cy="10" r="7"/><circle class="hit" cx="630" cy="10" r="7"/><circle class="hit" cx="650" cy="10" r="7"/><circle class="hit" cx="670" cy="10" r="7"/><circle class="hit" cx="690" cy="10" r="7"/><circle class="hit" cx="710" cy="10" r="7"/><circle class="hit" cx="730" cy="10" r="7"/><circle class="hit" cx="750" cy="10" r="7"/><circle class="hit" cx="770" cy="10" r="7"/><circle class="hit" cx="10" cy="30" r="7"/><circle class="hit" cx="30" cy="30" r="7"/><circle class="hit" cx="50" cy="30" r="7"/><circle class="hit" cx="70" cy="30" r="7"/><circle class="hit" cx="90" cy="30" r="7"/><circle class="hit" cx="110" cy="30" r="7"/><circle class="hit" cx="130" cy="30" r="7"/><circle class="hit" cx="150" cy="30" r="7"/><circle class="hit" cx="170" cy="30" r="7"/><circle class="hit" cx="190" cy="30" r="7"/><circle class="hit" cx="210" cy="30" r="7"/><circle class="hit" cx="230" cy="30" r="7"/><circle cx="250" cy="30" r="7"/><circle cx="270" cy="30" r="7"/><circle cx="290" cy="30" r="7"/><circle cx="310" cy="30" r="7"/><circle cx="330" cy="30" r="7"/><circle cx="350" cy="30" r="7"/><circle cx="370" cy="30" r="7"/><circle cx="390" cy="30" r="7"/><circle cx="410" cy="30" r="7"/><circle cx="430" cy="30" r="7"/><circle cx="450" cy="30" r="7"/><circle cx="470" cy="30" r="7"/><circle cx="490" cy="30" r="7"/><circle cx="510" cy="30" r="7"/><circle cx="530" cy="30" r="7"/><circle cx="550" cy="30" r="7"/><circle cx="570" cy="30" r="7"/><circle cx="590" cy="30" r="7"/><circle cx="610" cy="30" r="7"/><circle cx="630" cy="30" r="7"/><circle cx="650" cy="30" r="7"/><circle cx="670" cy="30" r="7"/><circle cx="690" cy="30" r="7"/><circle cx="710" cy="30" r="7"/><circle cx="730" cy="30" r="7"/><circle cx="750" cy="30" r="7"/><circle cx="770" cy="30" r="7"/><circle cx="10" cy="50" r="7"/><circle cx="30" cy="50" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="70" cy="50" r="7"/><circle cx="90" cy="50" r="7"/><circle cx="110" cy="50" r="7"/><circle cx="130" cy="50" r="7"/><circle cx="150" cy="50" r="7"/><circle cx="170" cy="50" r="7"/><circle cx="190" cy="50" r="7"/><circle cx="210" cy="50" r="7"/><circle cx="230" cy="50" r="7"/><circle cx="250" cy="50" r="7"/><circle cx="270" cy="50" r="7"/><circle cx="290" cy="50" r="7"/><circle cx="310" cy="50" r="7"/><circle cx="330" cy="50" r="7"/><circle cx="350" cy="50" r="7"/><circle cx="370" cy="50" r="7"/><circle cx="390" cy="50" r="7"/><circle cx="410" cy="50" r="7"/><circle cx="430" cy="50" r="7"/><circle cx="450" cy="50" r="7"/><circle cx="470" cy="50" r="7"/><circle cx="490" cy="50" r="7"/><circle cx="510" cy="50" r="7"/><circle cx="530" cy="50" r="7"/><circle cx="550" cy="50" r="7"/><circle cx="570" cy="50" r="7"/><circle cx="590" cy="50" r="7"/><circle cx="610" cy="50" r="7"/><circle cx="630" cy="50" r="7"/><circle cx="650" cy="50" r="7"/><circle cx="670" cy="50" r="7"/><circle cx="690" cy="50" r="7"/><circle cx="710" cy="50" r="7"/><circle cx="730" cy="50" r="7"/><circle cx="750" cy="50" r="7"/><circle cx="770" cy="50" r="7"/></svg>
+      <p>EfficientNetB0: 51 found, 1,874 false alarms</p>
+    </figure>
+    <p>The first model learned to say "benign" to almost everything. The second one finds more, but 97 out of 100 of its warnings are wrong, and it still misses more than half of the malignant cases.</p>
+  </section>
+
+  <section aria-labelledby="mistake">
+    <h2 id="mistake">4. A mistake in the second test</h2>
+    <p>There is also a reason not to trust the EfficientNet numbers. During training I scaled the pixel values to between 0 and 1. In the test I used EfficientNet's own preprocessing, which leaves them between 0 and 255. So the model was tested on images that looked very different from the ones it had learned from.</p>
+    <p>During training, with matching scaling, its accuracy on the test images was 98.2%, the same as always answering "benign". It probably had not learned to find malignant lesions at all. The 0 to 255 range is the one EfficientNet expects in Keras, so the fix is to use it in both places and train again.</p>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">5. What I would change</h2>
+    <ul>
+      <li>Use the same preprocessing in training and testing.</li>
+      <li>Give the malignant images more weight in training, so that ignoring them is no longer the easy way out.</li>
+      <li>Report how many malignant cases are found and how many false alarms there are, and leave accuracy out.</li>
+      <li>Train for longer than one epoch, then unfreeze the last layers of EfficientNet.</li>
+    </ul>
+    <p>The project also has a small Streamlit app where you can upload an image and see the model's answer. It is a demo and must not be used for medical decisions.</p>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+    <p>Python, <a href="https://www.tensorflow.org/">TensorFlow</a> with Keras, scikit-learn for the evaluation, and Streamlit for the demo. The notebooks with all outputs are in the <a href="https://github.com/codekush123/Cancer_Detection">repository</a>, and the images come from the <a href="https://challenge2020.isic-archive.com/">ISIC 2020 challenge</a>.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p><a href="../">← Back to the home page</a></p>
+</footer>
+</body>
+</html>

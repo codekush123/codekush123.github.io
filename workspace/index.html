@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy-focused local AI document workspace · Kush Patel</title>
+<meta name="description" content="A local app that answers questions about private documents with a language model on a laptop and shows its sources. How it works, how it was tested in English and Finnish, and where it fails.">
+<link rel="canonical" href="https://codekush123.github.io/workspace/">
+<meta name="theme-color" content="#F7F9FB">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://codekush123.github.io/workspace/">
+<meta property="og:site_name" content="Kush Patel">
+<meta property="og:title" content="Privacy-focused local AI document workspace">
+<meta property="og:description" content="A local app that answers questions about your documents without sending them anywhere. How it works and where it fails.">
+<meta property="og:image" content="https://codekush123.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kush Patel: machine learning and computer vision">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261227">
+</head>
+<body>
+<main class="prose">
+
+  <a class="back" href="../">← Kush Patel</a>
+
+  <header>
+    <h1 class="title">Privacy-focused local AI document workspace</h1>
+    <p class="byline">Team project, project lead · September to October 2026</p>
+    <p class="links"><a href="https://github.com/codekush123/Privacy-Focused-Local-AI-Document-Workspace">Code on GitHub</a></p>
+  </header>
+
+  <p>You open some PDFs, Word files, slides or spreadsheets, ask a question, and a language model on your own laptop answers it and shows which passage the answer came from. It can also turn the answer into a Word, Excel or PowerPoint file. The documents never leave the computer. Four of us built it in the autumn of 2026, and I led the project.</p>
+
+  <dl class="title-block even">
+    <div><dt>Team</dt><dd>4 people, 511 hours</dd></div>
+    <div><dt>My part</dt><dd>Project lead, 157 hours</dd></div>
+    <div><dt>Default model</dt><dd>Qwen3.5-4B on a laptop CPU</dd></div>
+    <div><dt>Benchmark</dt><dd>98% standard, 89% hard</dd></div>
+  </dl>
+
+  <section aria-labelledby="question">
+    <h2 id="question">1. What happens to a question</h2>
+    <ol>
+      <li>Every file is converted to Markdown on the laptop, with a marker for where each piece came from: page 4, slide 7, sheet "Results".</li>
+      <li>The program builds the real prompt and counts its tokens with the model's own tokenizer. If the documents fit, all of them go in. If they don't, a keyword search picks the passages that match the question.</li>
+      <li>The model answers and marks each fact with its source, for example [S1: Page 3].</li>
+      <li>The program checks the answer. A citation has to point to a section that exists, and any number that appears in none of the documents is highlighted.</li>
+    </ol>
+    <p>If a request is too long for the model, the program says so and refuses. We didn't want it to cut a document off quietly and then answer from half of it.</p>
+    <p>Without a graphics card this takes patience. The first question about 4,000 tokens of documents takes around three minutes, because the model has to read them all. The next one takes about seven seconds, since llama.cpp keeps what it has already read. The app shows how many tokens the model has read so far, because otherwise a slow answer would look the same as a crash.</p>
+  </section>
+
+  <section aria-labelledby="files">
+    <h2 id="files">2. Letting the model do less</h2>
+    <p>The model never writes a Word file itself. It has to return JSON in a fixed structure, Pydantic checks that JSON, and ordinary Python code writes the document.</p>
+    <p>Questions about spreadsheets work in a similar way. The model writes a plan (filter these rows, group by that column, take the average) and Python carries it out on the real table. A small model is bad at adding up numbers, but it is decent at describing which numbers to add.</p>
+  </section>
+
+  <section aria-labelledby="benchmark">
+    <h2 id="benchmark">3. Testing it in two languages</h2>
+    <p>The app has to work in English and Finnish, so I built a benchmark for both. It has four documents from an invented energy company, each in both languages, and 64 questions per language. Some are also asked across languages, which makes 186 cases. Plain text rules do the scoring, so no second model judges the answers. A large cloud model helped me plan the question types, the invented company and the scoring rules, and an automatic check compares every expected answer with the documents.</p>
+    <table>
+      <caption>Our old default model and the one that replaced it</caption>
+      <thead><tr><th scope="col">Measured on the laptop</th><th scope="col" class="num">Qwen2.5-3B</th><th scope="col" class="num">Qwen3.5-4B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Standard questions, overall</th><td class="num">65%</td><td class="num">98%</td></tr>
+        <tr><th scope="row">English questions on English documents</th><td class="num">80%</td><td class="num">100%</td></tr>
+        <tr><th scope="row">Finnish questions on Finnish documents</th><td class="num">58%</td><td class="num">100%</td></tr>
+        <tr><th scope="row">Admits that the answer isn't there</th><td class="num">25%</td><td class="num">96%</td></tr>
+        <tr><th scope="row">Citation points to the right section</th><td class="num">42%</td><td class="num">97%</td></tr>
+        <tr><th scope="row">Hard questions, overall</th><td class="num">not run</td><td class="num">89%</td></tr>
+        <tr><th scope="row">Average time per standard question</th><td class="num">8.3 s</td><td class="num">19.0 s</td></tr>
+      </tbody>
+    </table>
+    <p>The old model made something up for every Finnish question that had no answer. Asked for the finance director, it named the CEO. That settled the choice, even though the new model is slower. Two large cloud models, Claude Opus 5 and GPT-6.1 Sol, got all 186 cases right, so there is still a gap.</p>
+  </section>
+
+  <section aria-labelledby="hard">
+    <h2 id="hard">4. Where the small model still fails</h2>
+    <p>The new model did so well on the standard questions that they stopped telling us much, so I wrote harder ones aimed at its weak spots.</p>
+    <table class="bars">
+      <caption>Hard questions answered correctly by Qwen3.5-4B</caption>
+      <thead><tr><th scope="col">Kind of question</th><th scope="col">Score</th><th scope="col" class="num">Cases</th><th scope="col" class="num">%</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Looking up two or three linked facts</th><td><span class="bar" style="width:100%"></span></td><td class="num">14</td><td class="num">100</td></tr>
+        <tr><th scope="row">Trick question with no answer</th><td><span class="bar" style="width:100%"></span></td><td class="num">6</td><td class="num">100</td></tr>
+        <tr><th scope="row">Similar fact in the same sentence</th><td><span class="bar" style="width:100%"></span></td><td class="num">2</td><td class="num">100</td></tr>
+        <tr><th scope="row">Counting rows in a table</th><td><span class="bar" style="width:100%"></span></td><td class="num">4</td><td class="num">100</td></tr>
+        <tr><th scope="row">Arithmetic</th><td><span class="bar" style="width:88%"></span></td><td class="num">24</td><td class="num">88</td></tr>
+        <tr><th scope="row">"Which sites had no injuries?"</th><td><span class="bar" style="width:81%"></span></td><td class="num">8</td><td class="num">81</td></tr>
+        <tr><th scope="row">Largest or smallest value</th><td><span class="bar" style="width:70%"></span></td><td class="num">10</td><td class="num">70</td></tr>
+      </tbody>
+    </table>
+    <p>Finding facts is fine. Working something out from a table is not. For an average of 48 lost days over 4 injuries, the Finnish answer set up 48 / 4 correctly and then wrote 12.5. The query plans in section 2 leave that last step to Python.</p>
+  </section>
+
+  <section aria-labelledby="changes">
+    <h2 id="changes">5. What the benchmark changed</h2>
+    <p>Two problems only showed up because we measured. The first was Finnish grammar. A search for <em>tuulipuistoon</em> didn't find <em>tuulipuistossa</em>, although both mean the same wind farm with a different case ending. Stemming the words, and indexing the first six letters of long ones, raised the share of Finnish questions whose passage appears in the top five results from 90% to 100%.</p>
+    <p>The second was our own default setting. The app switched to keyword search at 12,000 characters, although the model could have read the whole collection. Sending everything whenever it fits raised the score on the same 12 questions from 83% to 92% and cut the time from 21.4 to 7.0 minutes, because the model could reuse what it had already read.</p>
+  </section>
+
+  <section aria-labelledby="team">
+    <h2 id="team">Who did what</h2>
+    <p>I was responsible for the architecture, the model pipeline, the benchmark, testing, documentation and part of the features. My three teammates built the document parsers, the Word, Excel and PowerPoint writers, the interface, and features such as citations, fact-checking and the tool that hides personal data. Everyone's hours are listed in the repository.</p>
+  </section>
+
+  <section aria-labelledby="limits">
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>The benchmark is small and I wrote it myself, so a few points up or down mean little.</li>
+      <li>The search matches words. It misses a question that is phrased very differently from the text, and an English question rarely finds a Finnish passage.</li>
+      <li>Scanned PDFs need an extra text-recognition program that has to be installed separately.</li>
+      <li>It is a prototype for one user on one computer and has no login.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+    <p>Python, <a href="https://fastapi.tiangolo.com/">FastAPI</a> and Pydantic on the server side, React and TypeScript in the browser, and <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> to run the model. The code, the benchmark and all result files are in the <a href="https://github.com/codekush123/Privacy-Focused-Local-AI-Document-Workspace">repository</a>.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p><a href="../">← Back to the home page</a></p>
+</footer>
+</body>
+</html>

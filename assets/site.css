@@ -424,6 +424,150 @@ pre b { color: var(--accent); font-weight: 600; }
   text-align: center;
 }
 
+/* ---------- Dobot page: figures driven by radio buttons ---------- */
+
+/* The inputs stay in the page for keyboards and screen readers; only their
+   default look is hidden. :has() reads which one is checked. */
+.spot input,
+.run input,
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bench { margin: 4rem 0 0; }
+.bench figcaption,
+.filters figcaption,
+.calib figcaption { margin-bottom: 1.25rem; }
+.bench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 1.75rem 2.5rem;
+  align-items: start;
+}
+
+.photo-stage { position: relative; }
+.photo-stage img { width: 100%; height: auto; }
+.photo-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.photo-stage text { font: 600 30px var(--sans); fill: var(--text); }
+
+.spot {
+  position: absolute;
+  width: 8.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+}
+.spot:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.only { display: none; }
+.bench:has(input.t1:checked) .only.t1,
+.bench:has(input.t2:checked) .only.t2,
+.bench:has(input.t3:checked) .only.t3,
+.bench:has(input.t4:checked) .only.t4,
+.bench:has(input.t5:checked) .only.t5,
+.bench:has(input.t6:checked) .only.t6,
+.bench:has(input.t7:checked) .only.t7 { display: revert; }
+
+.ring { fill: none; stroke: var(--accent); stroke-width: 6; }
+.drop { fill: none; stroke: var(--text); stroke-width: 4; stroke-dasharray: 14 12; }
+.route { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+.tool { fill: none; stroke: #fff; stroke-width: 6; }
+.gap, .tool { opacity: 0; }
+.bench:has(.go:checked) :is(.ring, .spot:has(:checked) span) { opacity: 0; }
+.bench:has(.go:checked) .tool { opacity: 1; }
+
+.readout .tile-name { margin: 0 0 0.5rem; font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.readout dl { margin: 0 0 1.25rem; font-size: 0.9375rem; }
+.readout dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.readout dt { color: var(--muted); }
+.readout dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+.run { position: relative; min-width: 9.5rem; text-align: center; }
+.run .on, .run:has(:checked) .off { display: none; }
+.run:has(:checked) .on { display: inline; }
+.run:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.side svg { display: block; width: 100%; height: auto; }
+.side text { font: 500 13px var(--sans); fill: var(--muted); }
+.side p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.875rem; }
+.level { stroke: var(--line); }
+.side .route { stroke-width: 2; stroke-dasharray: 2 6; }
+.arm { fill: none; stroke: var(--text); stroke-width: 3; }
+.block { fill: var(--accent); }
+.side .arm { transform: translate(190px, 40px); }
+.side .block { transform: translate(190px, 151px); }
+
+.program ol { margin: 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.45; }
+.program li { padding: 0.3rem 0.5rem; border-left: 2px solid var(--line); }
+.program span { display: block; color: var(--muted); font-size: 0.8125rem; }
+code { font-family: var(--mono); font-size: 0.9em; }
+
+.filters, .calib { margin: 2rem 0; }
+.choices { display: flex; flex-wrap: wrap; margin-bottom: 1rem; }
+.choices label { position: relative; margin-right: -1px; }
+.choices span {
+  display: block;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.choices :checked + span { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.choices :focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.masks > div { display: none; }
+.filters:has(input.f-any:checked) .masks > .f-any,
+.filters:has(input.f-red:checked) .masks > .f-red,
+.filters:has(input.f-green:checked) .masks > .f-green,
+.filters:has(input.f-blue:checked) .masks > .f-blue { display: block; }
+.masks img { width: 100%; height: auto; border: 1px solid var(--line); }
+.masks p { margin: 0.75rem 0 0; min-height: 4.7em; color: var(--muted); font-size: 0.9375rem; }
+
+.measure { fill: none; stroke: var(--accent); stroke-width: 5; }
+.calib text { fill: var(--accent); }
+
+/* Without :has() every state is shown, so nothing is out of reach */
+@supports not selector(:has(a)) {
+  .only, .masks > div { display: block; }
+  .run { display: none; }
+}
+
+/* ---------- small charts on the other write-ups ---------- */
+
+/* Data bars inside a table row; the number is always printed next to them */
+.bars td:nth-child(2) { width: 45%; }
+.bars .bar { display: block; height: 0.625rem; margin-top: 0.45rem; background: var(--accent); }
+.bars .bar.other { background: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); max-width: 44rem; }
+
+.dots { margin: 2rem 0; }
+.dots figcaption { margin-bottom: 1.25rem; }
+.dots svg { display: block; width: 100%; height: auto; }
+.dots circle { fill: none; stroke: var(--muted); stroke-width: 1; }
+.dots .hit { fill: var(--accent); stroke: var(--accent); }
+.dots p { margin: 0.75rem 0 0; font-size: 0.9375rem; }
+.dots p + svg { margin-top: 1.75rem; }
+
+.prose section > ol { max-width: var(--measure); padding-left: 1.25rem; }
+
+/* The run button only starts an animation */
+@media (prefers-reduced-motion: reduce) { .run { display: none; } }
+
 /* ---------- motion ---------- */
 
 /* CSS only. Everything here is skipped for prefers-reduced-motion and in print,
@@ -437,6 +581,15 @@ pre b { color: var(--accent); font-weight: 600; }
   .intro > :nth-child(2) { animation-delay: 160ms; }
   .intro > :nth-child(3) { animation-delay: 80ms; }
   .title-block { animation: draw 900ms cubic-bezier(0.6, 0, 0.2, 1) 350ms both; }
+
+  /* The pick: ten seconds, one run, timed to match the program list */
+  .bench:has(.go:checked) {
+    & .tool, & .carried { animation: carry 10s linear both; }
+    & .gap { animation: gone 10s linear both; }
+    & .side .arm { animation: arm 10s linear both; }
+    & .side .block { animation: block 10s linear both; }
+    & .program li { animation: active var(--for) linear var(--at); }
+  }
 
   /* On scroll: section rules are drawn and content fades in once. Browsers
      without scroll-driven animations show everything straight away. */
@@ -471,6 +624,25 @@ pre b { color: var(--accent); font-weight: 600; }
   }
 }
 
+@keyframes carry {
+  0%, 44% { transform: none; }
+  66%, 100% { transform: translate(var(--dx), var(--dy)); }
+}
+@keyframes gone { 0%, 31% { opacity: 0; } 33%, 100% { opacity: 1; } }
+@keyframes arm {
+  0%, 6% { transform: translate(190px, 40px); }
+  20%, 32% { transform: translate(190px, 157px); }
+  44% { transform: translate(190px, 40px); }
+  66% { transform: translate(510px, 40px); }
+  78%, 100% { transform: translate(510px, 105px); }
+}
+@keyframes block {
+  0%, 32% { transform: translate(190px, 151px); }
+  44% { transform: translate(190px, 34px); }
+  66% { transform: translate(510px, 34px); }
+  78%, 100% { transform: translate(510px, 99px); }
+}
+@keyframes active { 0%, 100% { border-color: var(--accent); color: var(--accent); } }
 @keyframes rise { from { opacity: 0; translate: 0 1rem; } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes rule { from { transform: scaleX(0); } }
@@ -488,6 +660,7 @@ pre b { color: var(--accent); font-weight: 600; }
   h1 { font-size: 3.5rem; }
   h1.title { font-size: 2.5rem; }
   .intro { grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 2.5rem; }
+  .bench-grid { grid-template-columns: minmax(0, 1fr) 16rem; column-gap: 1.75rem; }
 }
 
 /* ---------- phones ---------- */
@@ -504,6 +677,14 @@ pre b { color: var(--accent); font-weight: 600; }
   .affil { font-size: 1.125rem; margin-bottom: 1.5rem; }
   .photo { max-width: 15rem; }
   .intro > .photo { margin-bottom: 1.75rem; }
+
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .bench { margin-top: 3rem; }
+  .bench-grid { grid-template-columns: minmax(0, 1fr); }
+  .spot { width: 11%; font-size: 0.875rem; }
+  .photo-stage text { font-size: 48px; }
+  .calib text { font-size: 38px; }
+  .side text { font-size: 20px; }
 
   .title-block,
   .title-block.even { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 3rem; }
