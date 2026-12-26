@@ -128,15 +128,6 @@ h3 a, .back { text-decoration: none; }
   object-fit: cover;
 }
 
-/* Text shown where a file is still missing from assets/ */
-.missing { color: var(--muted); font-size: 0.9375rem; }
-.photo.missing {
-  display: grid;
-  place-content: center;
-  margin: 0;
-  border: 1px solid var(--line);
-}
-
 .resume { margin: 2rem 0 1.25rem; }
 .button {
   display: inline-block;
@@ -178,9 +169,19 @@ h3 a, .back { text-decoration: none; }
 /* ---------- sections and rows ---------- */
 
 section {
+  position: relative;
   margin-top: 5rem;
   padding-top: 2.25rem;
-  border-top: 1px solid var(--line);
+}
+/* The rule above each section is its own element so that it can be drawn in */
+section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--line);
 }
 .title-block + section { margin-top: 6rem; }
 
@@ -207,6 +208,16 @@ section {
 
 .logo { height: 1.75rem; width: auto; }
 h3 .logo { margin-bottom: 0.6rem; }
+/* A partner logo above a project name, smaller than an employer's */
+.logo-line { margin: 0.15rem 0 0.7rem; }
+.logo-line .logo { height: 1.25rem; }
+/* A white logo needs a dark ground; the artwork itself is unchanged */
+.logo-panel {
+  width: fit-content;
+  margin-bottom: 0.9rem;
+  padding: 0.75rem 1rem;
+  background: var(--text);
+}
 
 /* The two main projects */
 .lead h3 { font-size: 1.5rem; letter-spacing: -0.015em; }
@@ -218,6 +229,22 @@ h3 .logo { margin-bottom: 0.6rem; }
 .minor li + li { margin-top: 1.1rem; }
 .minor p { margin: 0; }
 .year { color: var(--muted); }
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+  max-width: 44rem;
+  margin: 0;
+}
+.courses dt { color: var(--muted); font-size: 0.9375rem; padding-bottom: 0.4rem; }
+.courses dd {
+  margin: 0;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.5;
+}
 
 .plain { list-style: none; padding: 0; }
 .plain li + li { margin-top: 0.3rem; }
@@ -260,7 +287,6 @@ h1.title {
 
 /* Section headings sit in the left column, the text in the right one */
 .prose section {
-  position: relative;
   margin-top: 4rem;
   padding-left: calc(var(--label) + var(--gap));
 }
@@ -400,8 +426,58 @@ pre b { color: var(--accent); font-weight: 600; }
 
 /* ---------- motion ---------- */
 
-@media (prefers-reduced-motion: no-preference) {
+/* CSS only. Everything here is skipped for prefers-reduced-motion and in print,
+   where the page is simply shown in its finished state. */
+@media screen and (prefers-reduced-motion: no-preference) {
   a { transition: color 150ms ease, background-color 150ms ease; }
+
+  /* On load: the top section settles in, then the title block is drawn */
+  .intro > *,
+  .prose > header { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .intro > :nth-child(2) { animation-delay: 160ms; }
+  .intro > :nth-child(3) { animation-delay: 80ms; }
+  .title-block { animation: draw 900ms cubic-bezier(0.6, 0, 0.2, 1) 350ms both; }
+
+  /* On scroll: section rules are drawn and content fades in once. Browsers
+     without scroll-driven animations show everything straight away. */
+  @supports (animation-timeline: view()) {
+    section::before {
+      transform-origin: left;
+      animation: rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 14rem;
+    }
+    section > h2,
+    section > .row,
+    section > .skills,
+    .chart {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 9rem;
+    }
+    /* The loss curve is drawn from left to right */
+    .plot { view-timeline: --plot; }
+    .plot .series {
+      animation: draw linear both;
+      animation-timeline: --plot;
+      animation-range: entry 40% cover 60%;
+    }
+    .end-dot,
+    .end-label {
+      animation: appear linear both;
+      animation-timeline: --plot;
+      animation-range: cover 55% cover 62%;
+    }
+  }
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 1rem; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes rule { from { transform: scaleX(0); } }
+/* The slack around the box keeps thick strokes from being cut off */
+@keyframes draw {
+  from { clip-path: inset(-10px 100% -10px -10px); }
+  to { clip-path: inset(-10px); }
 }
 
 /* ---------- tablets ---------- */
@@ -444,6 +520,8 @@ pre b { color: var(--accent); font-weight: 600; }
 
   /* The company mark stays beside its text */
   .row.award { grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; }
+
+  .courses { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
 
   .skills { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .skills dd + dt { margin-top: 0.9rem; }
